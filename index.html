@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>命式ツール</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-020EC4PX06"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-020EC4PX06');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf4e6;
+        --bg-soft: #f3ead3;
+        --card: #fffdf6;
+        --ink: #1d2440;
+        --ink-soft: #4a5070;
+        --line: #ddd0ae;
+        --gold: #b8860b;
+        --gold-bright: #d4a017;
+        --gold-pale: #f0dfae;
+        --navy: #232c52;
+        --navy-deep: #1d2440;
+        --accent-soft: #efe6cb;
+        --warn-bg: #fdf0d5;
+        --warn-line: #d9a441;
+        --shadow: 0 2px 14px rgba(29, 36, 64, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12172b;
+          --bg-soft: #171d36;
+          --card: #1b2140;
+          --ink: #f0e9d6;
+          --ink-soft: #b9bdd3;
+          --line: #3a4166;
+          --gold: #d4a017;
+          --gold-bright: #e3b83c;
+          --gold-pale: #4a3d14;
+          --navy: #2a3468;
+          --navy-deep: #0e1226;
+          --accent-soft: #262d52;
+          --warn-bg: #3a2f10;
+          --warn-line: #d9a441;
+          --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 56px; }
+
+      /* ---------- ヘッダー ---------- */
+      header { text-align: center; padding: 34px 0 6px; }
+      .moon { color: var(--gold); font-size: 22px; letter-spacing: 0.35em; text-indent: 0.35em; line-height: 1; }
+      h1 {
+        font-family: "Shippori Mincho B1", serif;
+        font-weight: 800;
+        font-size: 27px;
+        letter-spacing: 0.06em;
+        margin: 10px 0 4px;
+        color: var(--ink);
+      }
+      h1 .sep { color: var(--gold); font-weight: 500; margin: 0 2px; }
+      .lead { color: var(--ink-soft); font-size: 14.5px; margin: 0 auto; max-width: 30em; }
+      .gold-rule { width: 56px; height: 2px; background: var(--gold); margin: 18px auto 0; border-radius: 2px; }
+
+      /* ---------- フォーム ---------- */
+      .form-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 24px;
+        margin-top: 24px;
+      }
+      .field { margin-bottom: 18px; }
+      .field:last-of-type { margin-bottom: 0; }
+      label.f-label, .f-label {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 7px;
+        color: var(--ink);
+      }
+      .f-label .opt {
+        font-weight: 400; font-size: 12px; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; margin-left: 6px;
+        vertical-align: 2px;
+      }
+      input[type="date"], input[type="time"] {
+        width: 100%;
+        min-height: 50px;
+        font: inherit;
+        font-size: 17px;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 12px;
+        color-scheme: light dark;
+      }
+      input[type="date"]:focus, input[type="time"]:focus {
+        outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold);
+      }
+      .sex-row { display: flex; gap: 8px; }
+      .sex-row label {
+        flex: 1;
+        display: flex; align-items: center; justify-content: center; gap: 7px;
+        min-height: 48px;
+        padding: 8px 4px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .sex-row input[type="radio"] { width: 18px; height: 18px; accent-color: var(--gold); margin: 0; }
+      .sex-row label:has(input:checked) { border-color: var(--gold); background: var(--accent-soft); font-weight: 700; }
+      .hint { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 0; }
+      .submit {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 22px;
+        border: none;
+        border-radius: 12px;
+        background: var(--navy-deep);
+        color: #f5edd8;
+        font-family: "Shippori Mincho B1", serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+      }
+      @media (prefers-color-scheme: dark) { .submit { background: var(--gold); color: #1d2440; } }
+      .submit:active { transform: translateY(1px); }
+      .sample {
+        display: block; margin: 12px auto 0; padding: 10px 14px; min-height: 44px;
+        background: none; border: none; color: var(--ink-soft);
+        font: inherit; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+      }
+      .form-error {
+        display: none;
+        margin-top: 14px; padding: 10px 14px;
+        background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px;
+        font-size: 14px;
+      }
+      .form-error.show { display: block; }
+
+      /* ---------- 結果 ---------- */
+      #result { display: none; }
+      #result.show { display: block; }
+      section.block { margin-top: 38px; }
+      h2.sec {
+        font-family: "Shippori Mincho B1", serif;
+        font-size: 20px; font-weight: 700; letter-spacing: 0.08em;
+        margin: 0 0 4px;
+        display: flex; align-items: baseline; gap: 10px;
+      }
+      h2.sec::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+      h2.sec .en { font-size: 11px; color: var(--gold); letter-spacing: 0.22em; font-family: "Noto Sans JP", sans-serif; font-weight: 700; }
+      .sec-note { font-size: 13px; color: var(--ink-soft); margin: 0 0 14px; }
+
+      .warn-box {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px;
+        padding: 12px 15px; font-size: 14px; margin-top: 22px;
+      }
+
+      /* 日干 + 中心星 */
+      .core-card {
+        background: var(--navy-deep);
+        color: #f0e9d6;
+        border-radius: 14px;
+        padding: 24px 20px 22px;
+        margin-top: 26px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .core-card .kicker { font-size: 12px; letter-spacing: 0.3em; color: var(--gold-bright); margin: 0; }
+      .nichikan { font-family: "Shippori Mincho B1", serif; font-size: 21px; margin: 10px 0 0; color: #cfd4ea; }
+      .nichikan b { font-size: 40px; color: #fff; font-weight: 800; margin-right: 4px; }
+      .center-star-name {
+        font-family: "Shippori Mincho B1", serif;
+        font-size: 44px; font-weight: 800; letter-spacing: 0.12em;
+        color: var(--gold-bright);
+        margin: 6px 0 2px; line-height: 1.25;
+      }
+      .core-card .one { font-size: 16.5px; margin: 4px 0 0; }
+      .core-card .read { font-size: 14px; color: #c6cbdf; margin: 12px auto 0; max-width: 30em; text-align: left; }
+
+      /* 四柱表 */
+      .pillar-scroll { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+      table.pillars { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      table.pillars th, table.pillars td {
+        padding: 10px 4px; text-align: center; border-bottom: 1px solid var(--line);
+        font-size: 14.5px; vertical-align: middle;
+      }
+      table.pillars thead th {
+        font-family: "Shippori Mincho B1", serif; font-size: 14px; color: var(--ink-soft);
+        background: var(--bg-soft); border-bottom: 1px solid var(--line); font-weight: 700;
+      }
+      table.pillars th.rowh {
+        font-size: 12.5px; color: var(--ink-soft); font-weight: 500; width: 19%;
+        background: var(--bg-soft); text-align: center;
+      }
+      table.pillars td.gz { font-family: "Shippori Mincho B1", serif; font-size: 25px; font-weight: 800; letter-spacing: 0.08em; }
+      table.pillars td.gz.day { color: var(--gold); }
+      table.pillars tr:last-child th, table.pillars tr:last-child td { border-bottom: none; }
+      td.zoukan { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.14em; }
+
+      /* 人体図 */
+      .jintai {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 8px;
+      }
+      .jcell {
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 6px 11px; text-align: center; box-shadow: var(--shadow);
+      }
+      .jcell .pos { font-size: 11.5px; color: var(--ink-soft); letter-spacing: 0.12em; margin: 0; }
+      .jcell .star { font-family: "Shippori Mincho B1", serif; font-size: 21px; font-weight: 800; margin: 2px 0 0; }
+      .jcell .sub { font-size: 11.5px; color: var(--ink-soft); margin: 1px 0 0; line-height: 1.5; }
+      .jcell.north { grid-area: 1 / 2; }
+      .jcell.east { grid-area: 2 / 1; }
+      .jcell.center { grid-area: 2 / 2; background: var(--navy-deep); border-color: var(--navy-deep); color: #f0e9d6; }
+      .jcell.center .pos { color: var(--gold-bright); }
+      .jcell.center .star { color: var(--gold-bright); font-size: 25px; }
+      .jcell.center .sub { color: #c6cbdf; }
+      .jcell.west { grid-area: 2 / 3; }
+      .jcell.south { grid-area: 3 / 2; }
+
+      /* 十二大従星 */
+      .judai-list { display: grid; gap: 8px; }
+      .judai-row {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 15px; box-shadow: var(--shadow);
+      }
+      .judai-row .term { flex: 0 0 64px; }
+      .judai-row .term .t1 { font-weight: 700; font-size: 14.5px; display: block; }
+      .judai-row .term .t2 { font-size: 12px; color: var(--ink-soft); display: block; }
+      .judai-row .star { font-family: "Shippori Mincho B1", serif; font-size: 21px; font-weight: 800; flex: 0 0 auto; }
+      .judai-row .un { font-size: 12.5px; color: var(--ink-soft); flex: 0 0 auto; }
+      .energy { flex: 1; display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+      .energy .bar { width: 64px; height: 7px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; border: 1px solid var(--line); }
+      .energy .bar i { display: block; height: 100%; background: var(--gold); }
+      .energy .num { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18px; min-width: 1.4em; text-align: right; }
+      .judai-total {
+        text-align: right; font-size: 14.5px; margin-top: 10px; color: var(--ink-soft);
+      }
+      .judai-total b { font-family: "Shippori Mincho B1", serif; font-size: 24px; color: var(--ink); margin-left: 4px; }
+
+      /* 五行 */
+      .gogyo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; box-shadow: var(--shadow); }
+      .gogyo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+      .gogyo-row .g-name { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18px; width: 1.3em; text-align: center; }
+      .gogyo-row .g-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--bg-soft); border: 1px solid var(--line); overflow: hidden; }
+      .gogyo-row .g-bar i { display: block; height: 100%; }
+      .gogyo-row .g-num { font-weight: 700; width: 1.2em; text-align: right; }
+      .g-wood { background: #5d8a4f; } .g-fire { background: #c0452f; } .g-earth { background: #b8860b; } .g-metal { background: #9aa0ae; } .g-water { background: #3d5a99; }
+      .gogyo-note { font-size: 13px; color: var(--ink-soft); }
+
+      /* 天中殺 */
+      .tenchu {
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        padding: 18px; box-shadow: var(--shadow); display: flex; gap: 16px; align-items: center;
+      }
+      .tenchu .big { font-family: "Shippori Mincho B1", serif; font-size: 30px; font-weight: 800; letter-spacing: 0.1em; white-space: nowrap; }
+      .tenchu p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+      /* 大運 */
+      .daiun-list { display: grid; gap: 8px; }
+      .daiun-row {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 15px;
+      }
+      .daiun-row .age { flex: 0 0 86px; font-size: 13.5px; color: var(--ink-soft); }
+      .daiun-row .age b { color: var(--ink); font-size: 15px; }
+      .daiun-row .gz { font-family: "Shippori Mincho B1", serif; font-size: 23px; font-weight: 800; letter-spacing: 0.08em; }
+      .daiun-row .meta { font-size: 13px; color: var(--ink-soft); }
+      .daiun-row.now { border-color: var(--gold); background: var(--accent-soft); box-shadow: var(--shadow); }
+      .now-badge {
+        margin-left: auto; flex: 0 0 auto;
+        background: var(--gold); color: #fff; font-size: 11.5px; font-weight: 700;
+        border-radius: 99px; padding: 2px 10px; letter-spacing: 0.08em;
+      }
+      @media (prefers-color-scheme: dark) { .now-badge { color: #1d2440; } }
+
+      /* CTA */
+      .cta {
+        margin-top: 44px;
+        background: var(--navy-deep); color: #f0e9d6;
+        border-radius: 14px; padding: 26px 22px; text-align: center;
+      }
+      .cta h2 { font-family: "Shippori Mincho B1", serif; font-size: 20px; margin: 0 0 8px; letter-spacing: 0.06em; }
+      .cta p { font-size: 14.5px; color: #c6cbdf; margin: 0 auto 18px; max-width: 30em; }
+      .cta a.btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 52px; padding: 10px 26px;
+        background: var(--gold); color: #fff; border-radius: 12px;
+        font-weight: 700; font-size: 16px; text-decoration: none; letter-spacing: 0.04em;
+      }
+      @media (prefers-color-scheme: dark) { .cta a.btn { color: #1d2440; } }
+      .cta .acct { display: block; margin-top: 12px; font-size: 13.5px; color: var(--gold-bright); }
+
+      /* ---------- 干支の住人60 ---------- */
+      .res-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 26px 20px 22px; text-align: center;
+      }
+      .res-window {
+        width: 196px; height: 196px; margin: 2px auto 0;
+        border: 2px solid var(--gold); border-radius: 50%; padding: 6px;
+        background: var(--bg);
+      }
+      .res-window img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        border: 2px solid var(--gold-bright); border-radius: 50%; background: var(--bg-soft);
+      }
+      .res-epithet { font-size: 13px; color: var(--gold); letter-spacing: 0.14em; margin: 16px 0 0; font-weight: 700; }
+      .res-name {
+        font-family: "Shippori Mincho B1", serif; font-size: 34px; font-weight: 800;
+        letter-spacing: 0.14em; margin: 2px 0 0; line-height: 1.3;
+      }
+      .res-name .reading { display: block; font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--ink-soft); margin-top: 2px; }
+      .res-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 14px; }
+      .res-chip {
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em;
+        border: 1px solid var(--gold); color: var(--ink);
+        background: var(--accent-soft); border-radius: 99px; padding: 3px 12px;
+      }
+      .res-catch {
+        font-family: "Shippori Mincho B1", serif; font-size: 18.5px; font-weight: 700;
+        margin: 18px auto 0; max-width: 26em; line-height: 1.6;
+      }
+      .res-summary { font-size: 14.5px; color: var(--ink-soft); margin: 8px auto 0; max-width: 30em; }
+      .res-part { text-align: left; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; }
+      .res-part h4 {
+        font-family: "Shippori Mincho B1", serif; font-size: 15.5px; font-weight: 700;
+        letter-spacing: 0.08em; margin: 0 0 8px; color: var(--ink);
+      }
+      .res-part p { font-size: 14.5px; margin: 0 0 14px; }
+      .res-part p:last-child { margin-bottom: 0; }
+      .res-part ul { margin: 0 0 14px; padding: 0; list-style: none; }
+      .res-part ul:last-child { margin-bottom: 0; }
+      .res-part li { font-size: 14.5px; padding: 3px 0 3px 20px; position: relative; }
+      .res-part li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 6px; }
+      .match-row { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+      .match-item { display: flex; align-items: center; gap: 9px; }
+      .match-item img {
+        width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: 0 0 auto;
+        border: 2px solid var(--gold-bright); background: var(--bg-soft);
+      }
+      .match-item .m-name { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 16px; display: block; line-height: 1.35; }
+      .match-item .m-rel { font-size: 12px; color: var(--ink-soft); display: block; line-height: 1.4; }
+      details.res-details { text-align: left; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; }
+      details.res-details summary {
+        cursor: pointer; font-weight: 700; font-size: 14.5px; color: var(--ink);
+        min-height: 44px; display: flex; align-items: center; letter-spacing: 0.03em;
+      }
+      details.res-details summary::marker { color: var(--gold); }
+      .roku-advice {
+        display: flex; gap: 14px; align-items: center; text-align: left;
+        background: var(--navy-deep); color: #f0e9d6;
+        border-radius: 12px; padding: 16px 18px; margin-top: 24px;
+      }
+      .roku-advice img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 2px solid var(--gold-bright); background: var(--bg-soft); }
+      .roku-advice .roku-label { font-size: 11.5px; letter-spacing: 0.22em; color: var(--gold-bright); margin: 0 0 3px; font-weight: 700; }
+      .roku-advice .roku-text { font-family: "Shippori Mincho B1", serif; font-size: 17px; font-weight: 700; margin: 0; line-height: 1.6; }
+
+      /* 暦の国マップ（紹介セクション） */
+      .koyomi { margin-top: 38px; }
+      .koyomi-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 20px; text-align: center;
+      }
+      .koyomi-card img.map { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+      .koyomi .roku-line { display: flex; gap: 12px; align-items: center; text-align: left; margin-top: 16px; }
+      .koyomi .roku-line img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 2px solid var(--gold-bright); background: var(--bg-soft); }
+      .koyomi .roku-line p { font-size: 14px; margin: 0; }
+
+      footer.notes { margin-top: 30px; font-size: 12.5px; color: var(--ink-soft); }
+      footer.notes p { margin: 0 0 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="moon">☾ ✦ ✦ ✦</p>
+        <h1>ミロク369<span class="sep">｜</span>命式ツール</h1>
+        <p class="lead">生年月日を入れるだけで、四柱推命と算命学を合わせた「命式」が出ます。生まれた日の干支からは、暦の国の住人60人のうち「あなたの住人」も分かります。</p>
+        <div class="gold-rule"></div>
+      </header>
+
+      <form class="form-card" id="form" novalidate>
+        <div class="field">
+          <label class="f-label" for="birthdate">生年月日</label>
+          <input type="date" id="birthdate" name="birthdate" min="1920-01-01" max="2100-12-31" required />
+        </div>
+        <div class="field">
+          <label class="f-label" for="birthtime">出生時刻<span class="opt">任意</span></label>
+          <input type="time" id="birthtime" name="birthtime" />
+          <p class="hint">分かる場合は入れると、四柱推命の時柱まで出ます。不明でも年月日の三柱と算命学の命式は出せます。</p>
+        </div>
+        <div class="field">
+          <span class="f-label" id="sex-label">性別<span class="opt">任意・大運用</span></span>
+          <div class="sex-row" role="radiogroup" aria-labelledby="sex-label">
+            <label><input type="radio" name="sex" value="male" />男性</label>
+            <label><input type="radio" name="sex" value="female" />女性</label>
+            <label><input type="radio" name="sex" value="" checked />選ばない</label>
+          </div>
+        </div>
+        <button type="submit" class="submit">命式を見る</button>
+        <button type="button" class="sample" id="sample-btn">まずはサンプルで試す（1988年4月12日 10:00・男性）</button>
+        <div class="form-error" id="form-error" role="alert"></div>
+      </form>
+
+      <section class="koyomi">
+        <h2 class="sec"><span class="sys-name">干支の住人60</span>・暦の国マップ <span class="en">KOYOMI MAP</span></h2>
+        <p class="sec-note">ミロク369の新しい占いでは、生まれた日の干支ごとに、暦の国に住む60人の「住人」がいます。全員、額に金の三日月を持つこの国の住人たち。帯の色は日干の五行です。あなたの住人はどこにいるでしょう。</p>
+        <div class="koyomi-card">
+          <img class="map" src="assets/koyomi-map.jpg" alt="暦の国マップ：干支順に並んだ60人の住人たち" loading="lazy" />
+          <div class="roku-line">
+            <img src="assets/roku-icon.webp" alt="暦の国の案内役・ろくちゃん" loading="lazy" />
+            <p>案内役は、暦の国の守り手・ろくちゃん。上のフォームで生年月日を入れると、あなたの住人が出てきます。</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="result" aria-live="polite">
+        <div class="warn-box" id="jie-warn" style="display:none">節入りの当日生まれのため、出生時刻によって柱が変わる場合があります。</div>
+
+        <section class="block" style="margin-top:30px">
+          <h2 class="sec">あなたの住人 <span class="en">YOUR RESIDENT</span></h2>
+          <p class="sec-note">ミロク369の新しい占い「<span class="sys-name">干支の住人60</span>」。生まれた日の干支（日柱）で決まる、暦の国の住人です。60人の中から、あなたはこの人。</p>
+          <div class="res-card">
+            <div class="res-window"><img id="res-img" alt="" /></div>
+            <p class="res-epithet" id="res-epithet"></p>
+            <h3 class="res-name"><span id="res-name"></span><span class="reading" id="res-reading"></span></h3>
+            <div class="res-chips" id="res-chips"></div>
+            <p class="res-catch" id="res-catch"></p>
+            <p class="res-summary" id="res-summary"></p>
+            <div class="res-part">
+              <h4>性格の核</h4>
+              <p id="res-core"></p>
+              <h4>あなたの強み</h4>
+              <ul id="res-strengths"></ul>
+              <h4>相性のいい住人</h4>
+              <div class="match-row" id="res-match"></div>
+            </div>
+            <details class="res-details">
+              <summary>もっと詳しく見る（弱み・仕事・恋愛・お金・健康・考え方のクセ・ぶつかりやすい住人）</summary>
+              <div class="res-part" style="border-top:none;margin-top:6px;padding-top:0">
+                <h4>つまずきやすいところ</h4>
+                <ul id="res-weak"></ul>
+                <h4>仕事の進め方</h4>
+                <p id="res-work"></p>
+                <h4>恋愛の傾向</h4>
+                <p id="res-love"></p>
+                <h4>お金との付き合い方</h4>
+                <p id="res-money"></p>
+                <h4>健康の傾向</h4>
+                <p id="res-health"></p>
+                <h4>考え方のクセ</h4>
+                <p id="res-think"></p>
+                <h4>ぶつかりやすい住人</h4>
+                <p style="font-size:13px;color:var(--ink-soft)">正反対の支同士はぶつかりやすい一方で、刺激と変化をくれる関係でもあります。</p>
+                <div class="match-row" id="res-clash"></div>
+              </div>
+            </details>
+            <div class="roku-advice">
+              <img src="assets/roku-icon.webp" alt="暦の国の案内役・ろくちゃん" />
+              <div>
+                <p class="roku-label">ろくちゃんからの一言</p>
+                <p class="roku-text" id="res-roku"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="core-card">
+          <p class="kicker">あなたの中心星</p>
+          <p class="nichikan">日干 <b id="r-nichikan"></b><span id="r-nichikan-meta"></span></p>
+          <p class="center-star-name" id="r-center-star"></p>
+          <p class="one" id="r-center-one"></p>
+          <p class="read" id="r-center-read"></p>
+        </div>
+
+        <section class="block">
+          <h2 class="sec">四柱推命の命式 <span class="en">FOUR PILLARS</span></h2>
+          <p class="sec-note">生まれた年・月・日・時の干支。日干（金の文字）が「自分自身」を表します。</p>
+          <div class="pillar-scroll">
+            <table class="pillars">
+              <thead><tr id="r-pillar-head"></tr></thead>
+              <tbody>
+                <tr><th class="rowh" scope="row">干支</th></tr>
+                <tr><th class="rowh" scope="row">通変星</th></tr>
+                <tr><th class="rowh" scope="row">十二運</th></tr>
+                <tr><th class="rowh" scope="row">蔵干</th></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sec-note" id="r-hour-note" style="margin-top:10px"></p>
+        </section>
+
+        <section class="block">
+          <h2 class="sec">算命学・人体図 <span class="en">JINTAIZU</span></h2>
+          <p class="sec-note">十大主星の配置図。中央が中心星（あなたの核）、西は配偶者、南は目下・子ども、北は目上・親、東は友人・兄弟の位置とされます。</p>
+          <div class="jintai">
+            <div class="jcell north"><p class="pos">北 ・ 頭</p><p class="star" id="r-j-north"></p><p class="sub" id="r-j-north-sub"></p></div>
+            <div class="jcell east"><p class="pos">東 ・ 左手</p><p class="star" id="r-j-east"></p><p class="sub" id="r-j-east-sub"></p></div>
+            <div class="jcell center"><p class="pos">中央 ・ 胸</p><p class="star" id="r-j-center"></p><p class="sub" id="r-j-center-sub"></p></div>
+            <div class="jcell west"><p class="pos">西 ・ 右手</p><p class="star" id="r-j-west"></p><p class="sub" id="r-j-west-sub"></p></div>
+            <div class="jcell south"><p class="pos">南 ・ 腹</p><p class="star" id="r-j-south"></p><p class="sub" id="r-j-south-sub"></p></div>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2 class="sec">十二大従星 <span class="en">ENERGY</span></h2>
+          <p class="sec-note">人生の時期ごとのエネルギーの大きさ（最大12）。初年期・中年期・晩年期で流れが変わります。</p>
+          <div class="judai-list" id="r-judai"></div>
+          <p class="judai-total">エネルギー合計<b id="r-judai-total"></b></p>
+        </section>
+
+        <section class="block">
+          <h2 class="sec">五行バランス <span class="en">FIVE ELEMENTS</span></h2>
+          <div class="gogyo" id="r-gogyo"></div>
+          <p class="gogyo-note">四柱の天干と地支の本気から数えた簡易バランスです。多い五行は出やすい性質、ない五行は意識して補うテーマと読むことがあります。</p>
+        </section>
+
+        <section class="block">
+          <h2 class="sec">天中殺 <span class="en">TENCHUSATSU</span></h2>
+          <div class="tenchu">
+            <span class="big" id="r-tenchu"></span>
+            <p>命式に持たない2つの支です。この支に関わる時期（年・月）は、新しいことを大きく広げるより、守りと充電を意識する時期とされます。</p>
+          </div>
+        </section>
+
+        <section class="block" id="daiun-block">
+          <h2 class="sec">大運 <span class="en">DAIUN</span></h2>
+          <p class="sec-note" id="r-daiun-note"></p>
+          <div class="daiun-list" id="r-daiun"></div>
+        </section>
+
+        <div class="cta">
+          <h2>もっと詳しく知りたい方へ</h2>
+          <p>もっと詳しい鑑定は、Instagram @mirokumuse369 の無料プチ鑑定へ。投稿に「鑑定希望」とコメントしてね。</p>
+          <a class="btn" href="https://www.instagram.com/mirokumuse369/" target="_blank" rel="noopener">Instagramを開く</a>
+          <span class="acct">@mirokumuse369｜毎朝の今日の運勢・四柱推命</span>
+        </div>
+      </div>
+
+      <footer class="notes">
+        <p>入力した生年月日は端末の中で計算され、保存・送信されません。</p>
+        <p>占いは傾向を楽しむものです。結果は断定ではなく、ものごとを見る一つの視点としてお楽しみください。日柱は0時切り替え、節気は日本標準時で計算しています。流派によって読みが変わる場合があります。</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      /* ===== 節気データ (sxtwl=寿星天文暦ベースで事前計算した「節」の日時・JST) =====
+         各要素: [通算分(1970-01-01 00:00 JST基準の暦日計算), 節気index] */
+      var JIEQI = [[-26773581, 3], [-26730715, 5], [-26687192, 7], [-26642919, 9], [-26598004, 11], [-26552740, 13], [-26507522, 15], [-26462733, 17], [-26418627, 19], [-26375269, 21], [-26332523, 23], [-26290100, 1], [-26247634, 3], [-26204769, 5], [-26161246, 7], [-26116969, 9], [-26072050, 11], [-26026782, 13], [-25981562, 15], [-25936774, 17], [-25892671, 19], [-25849316, 21], [-25806570, 23], [-25764147, 1], [-25721680, 3], [-25678815, 5], [-25635292, 7], [-25591016, 9], [-25546099, 11], [-25500834, 13], [-25455617, 15], [-25410831, 17], [-25366730, 19], [-25323375, 21], [-25280629, 23], [-25238204, 1], [-25195734, 3], [-25152867, 5], [-25109343, 7], [-25065068, 9], [-25020150, 11], [-24974883, 13], [-24929663, 15], [-24884874, 17], [-24840771, 19], [-24797415, 21], [-24754670, 23], [-24712247, 1], [-24669780, 3], [-24626916, 5], [-24583395, 7], [-24539122, 9], [-24494206, 11], [-24448938, 13], [-24403716, 15], [-24358923, 17], [-24314817, 19], [-24271460, 21], [-24228716, 23], [-24186295, 1], [-24143831, 3], [-24100968, 5], [-24057447, 7], [-24013175, 9], [-23968259, 11], [-23922991, 13], [-23877768, 15], [-23832975, 17], [-23788868, 19], [-23745511, 21], [-23702768, 23], [-23660347, 1], [-23617884, 3], [-23575021, 5], [-23531498, 7], [-23487223, 9], [-23442304, 11], [-23397036, 13], [-23351813, 15], [-23307020, 17], [-23262913, 19], [-23219554, 21], [-23176808, 23], [-23134386, 1], [-23091922, 3], [-23049061, 5], [-23005542, 7], [-22961272, 9], [-22916359, 11], [-22871095, 13], [-22825876, 15], [-22781085, 17], [-22736976, 19], [-22693613, 21], [-22650862, 23], [-22608436, 1], [-22565970, 3], [-22523110, 5], [-22479594, 7], [-22435327, 9], [-22390416, 11], [-22345151, 13], [-22299929, 15], [-22255135, 17], [-22211025, 19], [-22167664, 21], [-22124914, 23], [-22082489, 1], [-22040024, 3], [-21997163, 5], [-21953646, 7], [-21909377, 9], [-21864463, 11], [-21819196, 13], [-21773973, 15], [-21729179, 17], [-21685071, 19], [-21641711, 21], [-21598963, 23], [-21556538, 1], [-21514072, 3], [-21471209, 5], [-21427689, 7], [-21383420, 9], [-21338510, 11], [-21293249, 13], [-21248032, 15], [-21203241, 17], [-21159133, 19], [-21115773, 21], [-21073024, 23], [-21030598, 1], [-20988129, 3], [-20945264, 5], [-20901743, 7], [-20857474, 9], [-20812562, 11], [-20767301, 13], [-20722084, 15], [-20677292, 17], [-20633183, 19], [-20589820, 21], [-20547070, 23], [-20504645, 1], [-20462180, 3], [-20419318, 5], [-20375800, 7], [-20331531, 9], [-20286619, 11], [-20241355, 13], [-20196136, 15], [-20151343, 17], [-20107234, 19], [-20063871, 21], [-20021120, 23], [-19978695, 1], [-19936231, 3], [-19893371, 5], [-19849854, 7], [-19805585, 9], [-19760673, 11], [-19715408, 13], [-19670189, 15], [-19625398, 17], [-19581291, 19], [-19537931, 21], [-19495182, 23], [-19452757, 1], [-19410291, 3], [-19367429, 5], [-19323910, 7], [-19279639, 9], [-19234723, 11], [-19189456, 13], [-19144235, 15], [-19099443, 17], [-19055337, 19], [-19011978, 21], [-18969229, 23], [-18926804, 1], [-18884337, 3], [-18841474, 5], [-18797957, 7], [-18753690, 9], [-18708779, 11], [-18663516, 13], [-18618297, 15], [-18573504, 17], [-18529396, 19], [-18486034, 21], [-18443284, 23], [-18400858, 1], [-18358392, 3], [-18315530, 5], [-18272014, 7], [-18227748, 9], [-18182839, 11], [-18137575, 13], [-18092353, 15], [-18047556, 17], [-18003445, 19], [-17960083, 21], [-17917336, 23], [-17874914, 1], [-17832451, 3], [-17789591, 5], [-17746074, 7], [-17701804, 9], [-17656890, 11], [-17611622, 13], [-17566397, 15], [-17521600, 17], [-17477488, 19], [-17434126, 21], [-17391378, 23], [-17348957, 1], [-17306495, 3], [-17263636, 5], [-17220119, 7], [-17175850, 9], [-17130938, 11], [-17085675, 13], [-17040455, 15], [-16995661, 17], [-16951550, 19], [-16908185, 21], [-16865434, 23], [-16823009, 1], [-16780546, 3], [-16737687, 5], [-16694172, 7], [-16649905, 9], [-16604994, 11], [-16559729, 13], [-16514508, 15], [-16469712, 17], [-16425599, 19], [-16382232, 21], [-16339479, 23], [-16297053, 1], [-16254590, 3], [-16211734, 5], [-16168223, 7], [-16123959, 9], [-16079049, 11], [-16033782, 13], [-15988557, 15], [-15943758, 17], [-15899644, 19], [-15856277, 21], [-15813524, 23], [-15771097, 1], [-15728633, 3], [-15685777, 5], [-15642266, 7], [-15598004, 9], [-15553096, 11], [-15507832, 13], [-15462609, 15], [-15417811, 17], [-15373698, 19], [-15330334, 21], [-15287583, 23], [-15245157, 1], [-15202691, 3], [-15159830, 5], [-15116316, 7], [-15072051, 9], [-15027141, 11], [-14981877, 13], [-14936655, 15], [-14891857, 17], [-14847742, 19], [-14804376, 21], [-14761625, 23], [-14719198, 1], [-14676732, 3], [-14633871, 5], [-14590357, 7], [-14546094, 9], [-14501188, 11], [-14455929, 13], [-14410710, 15], [-14365914, 17], [-14321799, 19], [-14278429, 21], [-14235674, 23], [-14193246, 1], [-14150780, 3], [-14107922, 5], [-14064409, 7], [-14020147, 9], [-13975242, 11], [-13929982, 13], [-13884762, 15], [-13839965, 17], [-13795850, 19], [-13752482, 21], [-13709728, 23], [-13667301, 1], [-13624838, 3], [-13581980, 5], [-13538467, 7], [-13494201, 9], [-13449290, 11], [-13404024, 13], [-13358802, 15], [-13314005, 17], [-13269892, 19], [-13226526, 21], [-13183773, 23], [-13141346, 1], [-13098881, 3], [-13056023, 5], [-13012509, 7], [-12968244, 9], [-12923335, 11], [-12878074, 13], [-12832855, 15], [-12788062, 17], [-12743951, 19], [-12700586, 21], [-12657833, 23], [-12615404, 1], [-12572937, 3], [-12530076, 5], [-12486562, 7], [-12442299, 9], [-12397392, 11], [-12352130, 13], [-12306909, 15], [-12262113, 17], [-12218000, 19], [-12174633, 21], [-12131880, 23], [-12089454, 1], [-12046990, 3], [-12004133, 5], [-11960620, 7], [-11916358, 9], [-11871449, 11], [-11826185, 13], [-11780960, 15], [-11736159, 17], [-11692043, 19], [-11648676, 21], [-11605924, 23], [-11563500, 1], [-11521038, 3], [-11478183, 5], [-11434671, 7], [-11390408, 9], [-11345500, 11], [-11300237, 13], [-11255014, 15], [-11210216, 17], [-11166100, 19], [-11122734, 21], [-11079983, 23], [-11037559, 1], [-10995098, 3], [-10952241, 5], [-10908729, 7], [-10864464, 9], [-10819554, 11], [-10774289, 13], [-10729066, 15], [-10684266, 17], [-10640149, 19], [-10596781, 21], [-10554027, 23], [-10511602, 1], [-10469140, 3], [-10426285, 5], [-10382776, 7], [-10338516, 9], [-10293610, 11], [-10248347, 13], [-10203125, 15], [-10158327, 17], [-10114209, 19], [-10070837, 21], [-10028079, 23], [-9985650, 1], [-9943187, 3], [-9900334, 5], [-9856828, 7], [-9812571, 9], [-9767668, 11], [-9722407, 13], [-9677183, 15], [-9632382, 17], [-9588264, 19], [-9544894, 21], [-9502138, 23], [-9459711, 1], [-9417248, 3], [-9374393, 5], [-9330885, 7], [-9286626, 9], [-9241720, 11], [-9196456, 13], [-9151230, 15], [-9106427, 17], [-9062308, 19], [-9018939, 21], [-8976185, 23], [-8933758, 1], [-8891295, 3], [-8848438, 5], [-8804928, 7], [-8760668, 9], [-8715764, 11], [-8670506, 13], [-8625286, 15], [-8580488, 17], [-8536370, 19], [-8493000, 21], [-8450244, 23], [-8407815, 1], [-8365350, 3], [-8322492, 5], [-8278981, 7], [-8234722, 9], [-8189820, 11], [-8144561, 13], [-8099341, 15], [-8054543, 17], [-8010423, 19], [-7967050, 21], [-7924292, 23], [-7881865, 1], [-7839403, 3], [-7796550, 5], [-7753042, 7], [-7708783, 9], [-7663877, 11], [-7618615, 13], [-7573390, 15], [-7528589, 17], [-7484468, 19], [-7441095, 21], [-7398338, 23], [-7355910, 1], [-7313449, 3], [-7270596, 5], [-7227089, 7], [-7182831, 9], [-7137925, 11], [-7092663, 13], [-7047440, 15], [-7002642, 17], [-6958525, 19], [-6915155, 21], [-6872398, 23], [-6829970, 1], [-6787506, 3], [-6744650, 5], [-6701142, 7], [-6656882, 9], [-6611976, 11], [-6566712, 13], [-6521488, 15], [-6476688, 17], [-6432571, 19], [-6389200, 21], [-6346445, 23], [-6304016, 1], [-6261551, 3], [-6218696, 5], [-6175188, 7], [-6130931, 9], [-6086028, 11], [-6040767, 13], [-5995543, 15], [-5950742, 17], [-5906621, 19], [-5863249, 21], [-5820491, 23], [-5778062, 1], [-5735598, 3], [-5692744, 5], [-5649237, 7], [-5604982, 9], [-5560080, 11], [-5514821, 13], [-5469596, 15], [-5424793, 17], [-5380671, 19], [-5337298, 21], [-5294543, 23], [-5252118, 1], [-5209657, 3], [-5166804, 5], [-5123297, 7], [-5079038, 9], [-5034132, 11], [-4988868, 13], [-4943641, 15], [-4898835, 17], [-4854712, 19], [-4811338, 21], [-4768583, 23], [-4726158, 1], [-4683698, 3], [-4640846, 5], [-4597338, 7], [-4553079, 9], [-4508175, 11], [-4462914, 13], [-4417692, 15], [-4372891, 17], [-4328770, 19], [-4285394, 21], [-4242635, 23], [-4200206, 1], [-4157743, 3], [-4114891, 5], [-4071386, 7], [-4027131, 9], [-3982229, 11], [-3936969, 13], [-3891747, 15], [-3846945, 17], [-3802823, 19], [-3759446, 21], [-3716684, 23], [-3674254, 1], [-3631793, 3], [-3588943, 5], [-3545442, 7], [-3501189, 9], [-3456286, 11], [-3411023, 13], [-3365795, 15], [-3320989, 17], [-3276864, 19], [-3233488, 21], [-3190728, 23], [-3148298, 1], [-3105836, 3], [-3062985, 5], [-3019482, 7], [-2975229, 9], [-2930329, 11], [-2885068, 13], [-2839844, 15], [-2795041, 17], [-2750919, 19], [-2707545, 21], [-2664787, 23], [-2622359, 1], [-2579894, 3], [-2537040, 5], [-2493534, 7], [-2449279, 9], [-2404378, 11], [-2359119, 13], [-2313896, 15], [-2269093, 17], [-2224969, 19], [-2181594, 21], [-2138835, 23], [-2096406, 1], [-2053943, 3], [-2011089, 5], [-1967584, 7], [-1923330, 9], [-1878431, 11], [-1833174, 13], [-1787952, 15], [-1743148, 17], [-1699024, 19], [-1655645, 21], [-1612883, 23], [-1570452, 1], [-1527990, 3], [-1485139, 5], [-1441636, 7], [-1397383, 9], [-1352484, 11], [-1307227, 13], [-1262006, 15], [-1217203, 17], [-1173079, 19], [-1129703, 21], [-1086943, 23], [-1044514, 1], [-1002053, 3], [-959203, 5], [-915700, 7], [-871445, 9], [-826541, 11], [-781279, 13], [-736053, 15], [-691249, 17], [-647126, 19], [-603751, 21], [-560992, 23], [-518564, 1], [-476102, 3], [-433250, 5], [-389746, 7], [-345491, 9], [-300589, 11], [-255329, 13], [-210106, 15], [-165305, 17], [-121184, 19], [-77809, 21], [-35049, 23], [7381, 1], [49845, 3], [92698, 5], [136201, 7], [180453, 9], [225352, 11], [270610, 13], [315834, 15], [360637, 17], [404761, 19], [448137, 21], [490897, 23], [533325, 1], [575785, 3], [618634, 5], [662136, 7], [706388, 9], [751288, 11], [796551, 13], [841780, 15], [886590, 17], [930718, 19], [974096, 21], [1016855, 23], [1059281, 1], [1101740, 3], [1144588, 5], [1188088, 7], [1232341, 9], [1277241, 11], [1322502, 13], [1367728, 15], [1412535, 17], [1456661, 19], [1500039, 21], [1542798, 23], [1585225, 1], [1627684, 3], [1670532, 5], [1714033, 7], [1758286, 9], [1803186, 11], [1848447, 13], [1893672, 15], [1938479, 17], [1982607, 19], [2025987, 21], [2068750, 23], [2111179, 1], [2153640, 3], [2196487, 5], [2239984, 7], [2284233, 9], [2329131, 11], [2374391, 13], [2419617, 15], [2464425, 17], [2508554, 19], [2551937, 21], [2594704, 23], [2637137, 1], [2679599, 3], [2722445, 5], [2765941, 7], [2810187, 9], [2855082, 11], [2900339, 13], [2945564, 15], [2990373, 17], [3034502, 19], [3077882, 21], [3120646, 23], [3163077, 1], [3205539, 3], [3248388, 5], [3291886, 7], [3336134, 9], [3381031, 11], [3426290, 13], [3471518, 15], [3516328, 17], [3560458, 19], [3603838, 21], [3646600, 23], [3689031, 1], [3731493, 3], [3774344, 5], [3817845, 7], [3862095, 9], [3906992, 11], [3952247, 13], [3997470, 15], [4042275, 17], [4086403, 19], [4129785, 21], [4172550, 23], [4214983, 1], [4257446, 3], [4300298, 5], [4343799, 7], [4388048, 9], [4432943, 11], [4478196, 13], [4523417, 15], [4568222, 17], [4612350, 19], [4655734, 21], [4698500, 23], [4740931, 1], [4783392, 3], [4826239, 5], [4869737, 7], [4913987, 9], [4958885, 11], [5004144, 13], [5049370, 15], [5094179, 17], [5138310, 19], [5181692, 21], [5224457, 23], [5266888, 1], [5309349, 3], [5352196, 5], [5395694, 7], [5439944, 9], [5484843, 11], [5530103, 13], [5575328, 15], [5620133, 17], [5664259, 19], [5707638, 21], [5750401, 23], [5792832, 1], [5835295, 3], [5878145, 5], [5921645, 7], [5965894, 9], [6010792, 11], [6056051, 13], [6101277, 15], [6146083, 17], [6190209, 19], [6233588, 21], [6276351, 23], [6318782, 1], [6361245, 3], [6404094, 5], [6447592, 7], [6491839, 9], [6536735, 11], [6581994, 13], [6627221, 15], [6672031, 17], [6716162, 19], [6759544, 21], [6802308, 23], [6844738, 1], [6887199, 3], [6930047, 5], [6973544, 7], [7017790, 9], [7062685, 11], [7107943, 13], [7153169, 15], [7197980, 17], [7242111, 19], [7285492, 21], [7328253, 23], [7370680, 1], [7413138, 3], [7455984, 5], [7499482, 7], [7543730, 9], [7588628, 11], [7633889, 13], [7679117, 15], [7723929, 17], [7768062, 19], [7811445, 21], [7854208, 23], [7896635, 1], [7939091, 3], [7981936, 5], [8025433, 7], [8069682, 9], [8114579, 11], [8159838, 13], [8205064, 15], [8249873, 17], [8294004, 19], [8337389, 21], [8380156, 23], [8422588, 1], [8465047, 3], [8507892, 5], [8551386, 7], [8595630, 9], [8640524, 11], [8685780, 13], [8731005, 15], [8775814, 17], [8819946, 19], [8863332, 21], [8906100, 23], [8948533, 1], [8990991, 3], [9033833, 5], [9077324, 7], [9121565, 9], [9166458, 11], [9211718, 13], [9256949, 15], [9301764, 17], [9345899, 19], [9389285, 21], [9432052, 23], [9474483, 1], [9516942, 3], [9559786, 5], [9603279, 7], [9647521, 9], [9692414, 11], [9737672, 13], [9782900, 15], [9827711, 17], [9871844, 19], [9915228, 21], [9957994, 23], [10000425, 1], [10042887, 3], [10085734, 5], [10129229, 7], [10173473, 9], [10218365, 11], [10263619, 13], [10308843, 15], [10353653, 17], [10397787, 19], [10441173, 21], [10483940, 23], [10526373, 1], [10568834, 3], [10611679, 5], [10655172, 7], [10699415, 9], [10744306, 11], [10789560, 13], [10834785, 15], [10879597, 17], [10923733, 19], [10967123, 21], [11009894, 23], [11052328, 1], [11094788, 3], [11137632, 5], [11181124, 7], [11225366, 9], [11270258, 11], [11315512, 13], [11360737, 15], [11405547, 17], [11449681, 19], [11493067, 21], [11535836, 23], [11578268, 1], [11620728, 3], [11663572, 5], [11707065, 7], [11751308, 9], [11796202, 11], [11841460, 13], [11886687, 15], [11931498, 17], [11975631, 19], [12019017, 21], [12061784, 23], [12104216, 1], [12146677, 3], [12189522, 5], [12233017, 7], [12277261, 9], [12322155, 11], [12367412, 13], [12412637, 15], [12457447, 17], [12501580, 19], [12544965, 21], [12587733, 23], [12630168, 1], [12672630, 3], [12715477, 5], [12758971, 7], [12803214, 9], [12848104, 11], [12893359, 13], [12938584, 15], [12983395, 17], [13027529, 19], [13070915, 21], [13113682, 23], [13156114, 1], [13198572, 3], [13241416, 5], [13284908, 7], [13329150, 9], [13374042, 11], [13419300, 13], [13464531, 15], [13509348, 17], [13553487, 19], [13596875, 21], [13639642, 23], [13682071, 1], [13724527, 3], [13767369, 5], [13810862, 7], [13855106, 9], [13900000, 11], [13945259, 13], [13990488, 15], [14035302, 17], [14079438, 19], [14122826, 21], [14165594, 23], [14208024, 1], [14250481, 3], [14293324, 5], [14336816, 7], [14381059, 9], [14425952, 11], [14471209, 13], [14516436, 15], [14561248, 17], [14605385, 19], [14648774, 21], [14691544, 23], [14733978, 1], [14776436, 3], [14819277, 5], [14862764, 7], [14907003, 9], [14951893, 11], [14997150, 13], [15042379, 15], [15087195, 17], [15131335, 19], [15174728, 21], [15217501, 23], [15259937, 1], [15302397, 3], [15345237, 5], [15388724, 7], [15432960, 9], [15477849, 11], [15523104, 13], [15568334, 15], [15613149, 17], [15657288, 19], [15700677, 21], [15743447, 23], [15785880, 1], [15828340, 3], [15871182, 5], [15914671, 7], [15958910, 9], [16003798, 11], [16049053, 13], [16094282, 15], [16139099, 17], [16183238, 19], [16226628, 21], [16269397, 23], [16311829, 1], [16354288, 3], [16397132, 5], [16440624, 7], [16484864, 9], [16529753, 11], [16575006, 13], [16620232, 15], [16665046, 17], [16709185, 19], [16752576, 21], [16795348, 23], [16837783, 1], [16880244, 3], [16923087, 5], [16966578, 7], [17010817, 9], [17055704, 11], [17100956, 13], [17146179, 15], [17190991, 17], [17235129, 19], [17278521, 21], [17321294, 23], [17363727, 1], [17406185, 3], [17449024, 5], [17492512, 7], [17536750, 9], [17581639, 11], [17626895, 13], [17672124, 15], [17716940, 17], [17761080, 19], [17804473, 21], [17847245, 23], [17889678, 1], [17932136, 3], [17974975, 5], [18018463, 7], [18062702, 9], [18107593, 11], [18152851, 13], [18198079, 15], [18242892, 17], [18287029, 19], [18330418, 21], [18373188, 23], [18415622, 1], [18458083, 3], [18500925, 5], [18544414, 7], [18588652, 9], [18633541, 11], [18678796, 13], [18724023, 15], [18768836, 17], [18812973, 19], [18856362, 21], [18899132, 23], [18941566, 1], [18984027, 3], [19026868, 5], [19070355, 7], [19114590, 9], [19159476, 11], [19204731, 13], [19249960, 15], [19294779, 17], [19338921, 19], [19382314, 21], [19425086, 23], [19467520, 1], [19509978, 3], [19552817, 5], [19596304, 7], [19640540, 9], [19685427, 11], [19730681, 13], [19775911, 15], [19820729, 17], [19864871, 19], [19908264, 21], [19951034, 23], [19993464, 1], [20035920, 3], [20078758, 5], [20122245, 7], [20166483, 9], [20211371, 11], [20256626, 13], [20301856, 15], [20346674, 17], [20390816, 19], [20434210, 21], [20476982, 23], [20519414, 1], [20561869, 3], [20604707, 5], [20648193, 7], [20692430, 9], [20737319, 11], [20782573, 13], [20827801, 15], [20872617, 17], [20916760, 19], [20960156, 21], [21002932, 23], [21045368, 1], [21087827, 3], [21130666, 5], [21174150, 7], [21218384, 9], [21263269, 11], [21308522, 13], [21353749, 15], [21398564, 17], [21442706, 19], [21486102, 21], [21528878, 23], [21571314, 1], [21613772, 3], [21656609, 5], [21700091, 7], [21744323, 9], [21789207, 11], [21834461, 13], [21879693, 15], [21924514, 17], [21968659, 19], [22012054, 21], [22054828, 23], [22097263, 1], [22139722, 3], [22182561, 5], [22226045, 7], [22270279, 9], [22315165, 11], [22360420, 13], [22405650, 15], [22450468, 17], [22494611, 19], [22538005, 21], [22580778, 23], [22623213, 1], [22665673, 3], [22708514, 5], [22752002, 7], [22796238, 9], [22841123, 11], [22886374, 13], [22931600, 15], [22976416, 17], [23020558, 19], [23063953, 21], [23106728, 23], [23149164, 1], [23191623, 3], [23234462, 5], [23277946, 7], [23322179, 9], [23367063, 11], [23412314, 13], [23457542, 15], [23502361, 17], [23546507, 19], [23589906, 21], [23632684, 23], [23675120, 1], [23717578, 3], [23760415, 5], [23803899, 7], [23848132, 9], [23893018, 11], [23938272, 13], [23983501, 15], [24028319, 17], [24072462, 19], [24115858, 21], [24158633, 23], [24201068, 1], [24243526, 3], [24286363, 5], [24329847, 7], [24374081, 9], [24418968, 11], [24464223, 13], [24509452, 15], [24554271, 17], [24598413, 19], [24641807, 21], [24684581, 23], [24727015, 1], [24769474, 3], [24812312, 5], [24855797, 7], [24900030, 9], [24944916, 11], [24990170, 13], [25035399, 15], [25080218, 17], [25124362, 19], [25167757, 21], [25210532, 23], [25252968, 1], [25295428, 3], [25338268, 5], [25381752, 7], [25425985, 9], [25470869, 11], [25516121, 13], [25561350, 15], [25606169, 17], [25650314, 19], [25693711, 21], [25736485, 23], [25778918, 1], [25821374, 3], [25864209, 5], [25907691, 7], [25951922, 9], [25996806, 11], [26042060, 13], [26087292, 15], [26132116, 17], [26176265, 19], [26219664, 21], [26262438, 23], [26304869, 1], [26347323, 3], [26390156, 5], [26433638, 7], [26477871, 9], [26522758, 11], [26568014, 13], [26613246, 15], [26658067, 17], [26702215, 19], [26745613, 21], [26788389, 23], [26830823, 1], [26873278, 3], [26916113, 5], [26959594, 7], [27003827, 9], [27048711, 11], [27093965, 13], [27139193, 15], [27184012, 17], [27228158, 19], [27271558, 21], [27314336, 23], [27356773, 1], [27399230, 3], [27442063, 5], [27485540, 7], [27529765, 9], [27574645, 11], [27619897, 13], [27665128, 15], [27709952, 17], [27754102, 19], [27797505, 21], [27840286, 23], [27882724, 1], [27925182, 3], [27968016, 5], [28011492, 7], [28055718, 9], [28100598, 11], [28145850, 13], [28191082, 15], [28235906, 17], [28280055, 19], [28323455, 21], [28366232, 23], [28408669, 1], [28451126, 3], [28493962, 5], [28537442, 7], [28581669, 9], [28626549, 11], [28671799, 13], [28717029, 15], [28761851, 17], [28805999, 19], [28849399, 21], [28892176, 23], [28934612, 1], [28977070, 3], [29019907, 5], [29063388, 7], [29107616, 9], [29152496, 11], [29197744, 13], [29242971, 15], [29287791, 17], [29331940, 19], [29375343, 21], [29418124, 23], [29460562, 1], [29503021, 3], [29545858, 5], [29589339, 7], [29633568, 9], [29678448, 11], [29723696, 13], [29768922, 15], [29813740, 17], [29857888, 19], [29901291, 21], [29944072, 23], [29986509, 1], [30028965, 3], [30071799, 5], [30115277, 7], [30159504, 9], [30204385, 11], [30249636, 13], [30294866, 15], [30339688, 17], [30383836, 19], [30427238, 21], [30470017, 23], [30512454, 1], [30554910, 3], [30597744, 5], [30641222, 7], [30685451, 9], [30730335, 11], [30775589, 13], [30820820, 15], [30865641, 17], [30909788, 19], [30953186, 21], [30995964, 23], [31038401, 1], [31080860, 3], [31123697, 5], [31167178, 7], [31211407, 9], [31256289, 11], [31301542, 13], [31346771, 15], [31391591, 17], [31435737, 19], [31479136, 21], [31521913, 23], [31564350, 1], [31606808, 3], [31649642, 5], [31693120, 7], [31737345, 9], [31782224, 11], [31827475, 13], [31872706, 15], [31917532, 17], [31961684, 19], [32005088, 21], [32047867, 23], [32090302, 1], [32132757, 3], [32175590, 5], [32219067, 7], [32263294, 9], [32308175, 11], [32353428, 13], [32398662, 15], [32443489, 17], [32487642, 19], [32531045, 21], [32573822, 23], [32616255, 1], [32658708, 3], [32701539, 5], [32745017, 7], [32789245, 9], [32834127, 11], [32879380, 13], [32924612, 15], [32969437, 17], [33013589, 19], [33056993, 21], [33099772, 23], [33142207, 1], [33184661, 3], [33227491, 5], [33270967, 7], [33315193, 9], [33360072, 11], [33405324, 13], [33450555, 15], [33495379, 17], [33539533, 19], [33582940, 21], [33625724, 23], [33668164, 1], [33710620, 3], [33753451, 5], [33796925, 7], [33841148, 9], [33886026, 11], [33931277, 13], [33976508, 15], [34021333, 17], [34065486, 19], [34108893, 21], [34151676, 23], [34194115, 1], [34236571, 3], [34279401, 5], [34322873, 7], [34367094, 9], [34411970, 11], [34457220, 13], [34502453, 15], [34547281, 17], [34591437, 19], [34634843, 21], [34677624, 23], [34720062, 1], [34762519, 3], [34805351, 5], [34848825, 7], [34893048, 9], [34937926, 11], [34983177, 13], [35028408, 15], [35073234, 17], [35117388, 19], [35160794, 21], [35203575, 23], [35246013, 1], [35288471, 3], [35331305, 5], [35374783, 7], [35419008, 9], [35463886, 11], [35509134, 13], [35554362, 15], [35599184, 17], [35643337, 19], [35686743, 21], [35729526, 23], [35771966, 1], [35814423, 3], [35857254, 5], [35900728, 7], [35944950, 9], [35989825, 11], [36035071, 13], [36080300, 15], [36125125, 17], [36169280, 19], [36212690, 21], [36255475, 23], [36297916, 1], [36340372, 3], [36383202, 5], [36426675, 7], [36470897, 9], [36515774, 11], [36561025, 13], [36606257, 15], [36651083, 17], [36695236, 19], [36738642, 21], [36781424, 23], [36823862, 1], [36866319, 3], [36909150, 5], [36952624, 7], [36996848, 9], [37041727, 11], [37086978, 13], [37132209, 15], [37177033, 17], [37221184, 19], [37264588, 21], [37307369, 23], [37349807, 1], [37392264, 3], [37435097, 5], [37478571, 7], [37522793, 9], [37567669, 11], [37612917, 13], [37658148, 15], [37702972, 17], [37747126, 19], [37790532, 21], [37833315, 23], [37875754, 1], [37918212, 3], [37961045, 5], [38004519, 7], [38048742, 9], [38093617, 11], [38138866, 13], [38184098, 15], [38228924, 17], [38273079, 19], [38316486, 21], [38359268, 23], [38401704, 1], [38444158, 3], [38486987, 5], [38530459, 7], [38574681, 9], [38619557, 11], [38664807, 13], [38710040, 15], [38754869, 17], [38799027, 19], [38842435, 21], [38885216, 23], [38927651, 1], [38970103, 3], [39012930, 5], [39056402, 7], [39100624, 9], [39145503, 11], [39190755, 13], [39235987, 15], [39280815, 17], [39324972, 19], [39368381, 21], [39411164, 23], [39453601, 1], [39496055, 3], [39538884, 5], [39582356, 7], [39626578, 9], [39671456, 11], [39716707, 13], [39761938, 15], [39806764, 17], [39850919, 19], [39894329, 21], [39937114, 23], [39979555, 1], [40022010, 3], [40064837, 5], [40108304, 7], [40152519, 9], [40197391, 11], [40242639, 13], [40287872, 15], [40332702, 17], [40376861, 19], [40420273, 21], [40463060, 23], [40505501, 1], [40547957, 3], [40590784, 5], [40634251, 7], [40678467, 9], [40723340, 11], [40768589, 13], [40813825, 15], [40858657, 17], [40902816, 19], [40946226, 21], [40989010, 23], [41031448, 1], [41073903, 3], [41116733, 5], [41160204, 7], [41204423, 9], [41249297, 11], [41294546, 13], [41339778, 15], [41384607, 17], [41428765, 19], [41472176, 21], [41514960, 23], [41557397, 1], [41599852, 3], [41642682, 5], [41686153, 7], [41730371, 9], [41775242, 11], [41820488, 13], [41865717, 15], [41910544, 17], [41954704, 19], [41998117, 21], [42040905, 23], [42083347, 1], [42125803, 3], [42168631, 5], [42212102, 7], [42256321, 9], [42301194, 11], [42346441, 13], [42391671, 15], [42436499, 17], [42480659, 19], [42524072, 21], [42566860, 23], [42609301, 1], [42651755, 3], [42694581, 5], [42738048, 7], [42782266, 9], [42827139, 11], [42872388, 13], [42917621, 15], [42962450, 17], [43006609, 19], [43050021, 21], [43092807, 23], [43135247, 1], [43177702, 3], [43220528, 5], [43263996, 7], [43308214, 9], [43353088, 11], [43398339, 13], [43443572, 15], [43488401, 17], [43532559, 19], [43575969, 21], [43618754, 23], [43661195, 1], [43703652, 3], [43746482, 5], [43789953, 7], [43834172, 9], [43879046, 11], [43924296, 13], [43969529, 15], [44014357, 17], [44058515, 19], [44101925, 21], [44144711, 23], [44187151, 1], [44229607, 3], [44272434, 5], [44315902, 7], [44360117, 9], [44404986, 11], [44450233, 13], [44495466, 15], [44540298, 17], [44584461, 19], [44627875, 21], [44670662, 23], [44713101, 1], [44755555, 3], [44798380, 5], [44841847, 7], [44886063, 9], [44930935, 11], [44976184, 13], [45021420, 15], [45066254, 17], [45110418, 19], [45153831, 21], [45196617, 23], [45239054, 1], [45281506, 3], [45324331, 5], [45367799, 7], [45412017, 9], [45456891, 11], [45502141, 13], [45547375, 15], [45592206, 17], [45636368, 19], [45679782, 21], [45722570, 23], [45765009, 1], [45807461, 3], [45850286, 5], [45893751, 7], [45937965, 9], [45982835, 11], [46028081, 13], [46073313, 15], [46118143, 17], [46162305, 19], [46205722, 21], [46248513, 23], [46290957, 1], [46333413, 3], [46376239, 5], [46419703, 7], [46463915, 9], [46508783, 11], [46554030, 13], [46599264, 15], [46644097, 17], [46688260, 19], [46731676, 21], [46774466, 23], [46816908, 1], [46859363, 3], [46902187, 5], [46945651, 7], [46989863, 9], [47034731, 11], [47079978, 13], [47125211, 15], [47170045, 17], [47214209, 19], [47257624, 21], [47300412, 23], [47342853, 1], [47385307, 3], [47428133, 5], [47471598, 7], [47515812, 9], [47560680, 11], [47605926, 13], [47651158, 15], [47695989, 17], [47740152, 19], [47783568, 21], [47826356, 23], [47868797, 1], [47911252, 3], [47954080, 5], [47997549, 7], [48041765, 9], [48086635, 11], [48131881, 13], [48177112, 15], [48221941, 17], [48266103, 19], [48309519, 21], [48352309, 23], [48394751, 1], [48437206, 3], [48480030, 5], [48523494, 7], [48567706, 9], [48612574, 11], [48657817, 13], [48703048, 15], [48747879, 17], [48792043, 19], [48835461, 21], [48878253, 23], [48920696, 1], [48963150, 3], [49005973, 5], [49049436, 7], [49093647, 9], [49138516, 11], [49183764, 13], [49228999, 15], [49273832, 17], [49317996, 19], [49361411, 21], [49404199, 23], [49446640, 1], [49489094, 3], [49531918, 5], [49575383, 7], [49619597, 9], [49664469, 11], [49709718, 13], [49754953, 15], [49799785, 17], [49843947, 19], [49887360, 21], [49930148, 23], [49972588, 1], [50015042, 3], [50057868, 5], [50101333, 7], [50145544, 9], [50190411, 11], [50235656, 13], [50280888, 15], [50325721, 17], [50369885, 19], [50413301, 21], [50456092, 23], [50498534, 1], [50540988, 3], [50583813, 5], [50627276, 7], [50671487, 9], [50716355, 11], [50761601, 13], [50806836, 15], [50851672, 17], [50895840, 19], [50939258, 21], [50982047, 23], [51024486, 1], [51066936, 3], [51109757, 5], [51153219, 7], [51197431, 9], [51242300, 11], [51287548, 13], [51332784, 15], [51377621, 17], [51421790, 19], [51465209, 21], [51507999, 23], [51550438, 1], [51592888, 3], [51635708, 5], [51679168, 7], [51723379, 9], [51768248, 11], [51813496, 13], [51858730, 15], [51903565, 17], [51947732, 19], [51991152, 21], [52033945, 23], [52076387, 1], [52118840, 3], [52161661, 5], [52205123, 7], [52249333, 9], [52294202, 11], [52339450, 13], [52384685, 15], [52429519, 17], [52473686, 19], [52517106, 21], [52559901, 23], [52602346, 1], [52644801, 3], [52687621, 5], [52731079, 7], [52775284, 9], [52820147, 11], [52865391, 13], [52910625, 15], [52955463, 17], [52999632, 19], [53043054, 21], [53085849, 23], [53128295, 1], [53170750, 3], [53213571, 5], [53257029, 7], [53301234, 9], [53346097, 11], [53391342, 13], [53436578, 15], [53481417, 17], [53525587, 19], [53569007, 21], [53611800, 23], [53654242, 1], [53696696, 3], [53739520, 5], [53782982, 7], [53827192, 9], [53872059, 11], [53917304, 13], [53962538, 15], [54007374, 17], [54051542, 19], [54094963, 21], [54137755, 23], [54180198, 1], [54222652, 3], [54265475, 5], [54308938, 7], [54353147, 9], [54398009, 11], [54443250, 13], [54488479, 15], [54533312, 17], [54577480, 19], [54620903, 21], [54663699, 23], [54706145, 1], [54748600, 3], [54791423, 5], [54834884, 7], [54879092, 9], [54923956, 11], [54969200, 13], [55014432, 15], [55059267, 17], [55103436, 19], [55146858, 21], [55189653, 23], [55232097, 1], [55274549, 3], [55317370, 5], [55360830, 7], [55405038, 9], [55449905, 11], [55495152, 13], [55540387, 15], [55585223, 17], [55629390, 19], [55672810, 21], [55715603, 23], [55758046, 1], [55800499, 3], [55843320, 5], [55886779, 7], [55930987, 9], [55975853, 11], [56021099, 13], [56066333, 15], [56111168, 17], [56155334, 19], [56198752, 21], [56241544, 23], [56283987, 1], [56326442, 3], [56369266, 5], [56412728, 7], [56456937, 9], [56501803, 11], [56547050, 13], [56592285, 15], [56637122, 17], [56681290, 19], [56724709, 21], [56767501, 23], [56809944, 1], [56852396, 3], [56895217, 5], [56938675, 7], [56982880, 9], [57027744, 11], [57072988, 13], [57118223, 15], [57163062, 17], [57207235, 19], [57250658, 21], [57293452, 23], [57335892, 1], [57378342, 3], [57421160, 5], [57464616, 7], [57508821, 9], [57553685, 11], [57598931, 13], [57644168, 15], [57689009, 17], [57733182, 19], [57776606, 21], [57819399, 23], [57861838, 1], [57904287, 3], [57947104, 5], [57990562, 7], [58034769, 9], [58079637, 11], [58124884, 13], [58170122, 15], [58214961, 17], [58259133, 19], [58302557, 21], [58345353, 23], [58387795, 1], [58430245, 3], [58473062, 5], [58516516, 7], [58560719, 9], [58605580, 11], [58650822, 13], [58696056, 15], [58740893, 17], [58785065, 19], [58828492, 21], [58871291, 23], [58913737, 1], [58956191, 3], [58999009, 5], [59042462, 7], [59086662, 9], [59131521, 11], [59176764, 13], [59222000, 15], [59266841, 17], [59311016, 19], [59354443, 21], [59397240, 23], [59439685, 1], [59482137, 3], [59524955, 5], [59568409, 7], [59612610, 9], [59657471, 11], [59702715, 13], [59747952, 15], [59792793, 17], [59836968, 19], [59880395, 21], [59923191, 23], [59965634, 1], [60008085, 3], [60050904, 5], [60094359, 7], [60138562, 9], [60183422, 11], [60228662, 13], [60273895, 15], [60318733, 17], [60362906, 19], [60406332, 21], [60449130, 23], [60491575, 1], [60534029, 3], [60576849, 5], [60620307, 7], [60664512, 9], [60709373, 11], [60754615, 13], [60799848, 15], [60844686, 17], [60888859, 19], [60932286, 21], [60975086, 23], [61017533, 1], [61059985, 3], [61102803, 5], [61146257, 7], [61190458, 9], [61235318, 11], [61280559, 13], [61325792, 15], [61370631, 17], [61414806, 19], [61458235, 21], [61501035, 23], [61543481, 1], [61585934, 3], [61628751, 5], [61672203, 7], [61716404, 9], [61761263, 11], [61806507, 13], [61851743, 15], [61896583, 17], [61940756, 19], [61984182, 21], [62026979, 23], [62069424, 1], [62111877, 3], [62154696, 5], [62198152, 7], [62242356, 9], [62287219, 11], [62332465, 13], [62377703, 15], [62422543, 17], [62466715, 19], [62510140, 21], [62552936, 23], [62595380, 1], [62637834, 3], [62680654, 5], [62724109, 7], [62768311, 9], [62813169, 11], [62858410, 13], [62903644, 15], [62948483, 17], [62992657, 19], [63036084, 21], [63078882, 23], [63121328, 1], [63163781, 3], [63206600, 5], [63250055, 7], [63294256, 9], [63339114, 11], [63384355, 13], [63429592, 15], [63474435, 17], [63518613, 19], [63562042, 21], [63604839, 23], [63647281, 1], [63689730, 3], [63732545, 5], [63775999, 7], [63820202, 9], [63865064, 11], [63910310, 13], [63955548, 15], [64000392, 17], [64044570, 19], [64088000, 21], [64130797, 23], [64173240, 1], [64215688, 3], [64258502, 5], [64301953, 7], [64346155, 9], [64391017, 11], [64436260, 13], [64481495, 15], [64526335, 17], [64570511, 19], [64613940, 21], [64656740, 23], [64699186, 1], [64741637, 3], [64784453, 5], [64827905, 7], [64872105, 9], [64916966, 11], [64962210, 13], [65007447, 15], [65052289, 17], [65096465, 19], [65139895, 21], [65182696, 23], [65225144, 1], [65267596, 3], [65310410, 5], [65353859, 7], [65398055, 9], [65442911, 11], [65488153, 13], [65533391, 15], [65578235, 17], [65622414, 19], [65665846, 21], [65708647, 23], [65751094, 1], [65793546, 3], [65836361, 5], [65879810, 7], [65924005, 9], [65968859, 11], [66014100, 13], [66059338, 15], [66104182, 17], [66148361, 19], [66191792, 21], [66234591, 23], [66277035, 1], [66319486, 3], [66362302, 5], [66405755, 7], [66449955, 9], [66494813, 11], [66540056, 13], [66585292, 15], [66630136, 17], [66674314, 19], [66717745, 21], [66760545, 23], [66802990, 1], [66845441, 3], [66888257, 5], [66931709, 7], [66975907, 9], [67020763, 11], [67066000, 13], [67111232, 15], [67156072, 17], [67200250, 19], [67243683, 21], [67286487, 23], [67328935, 1], [67371388, 3], [67414203, 5], [67457652, 7], [67501848, 9], [67546702, 11], [67591941, 13], [67637175, 15], [67682018, 17], [67726197, 19], [67769630, 21], [67812432, 23], [67854878, 1], [67897328, 3], [67940142, 5], [67983590, 7], [68027788, 9], [68072647, 11], [68117891, 13], [68163129, 15], [68207973, 17], [68252151, 19], [68295582, 21], [68338382, 23], [68380828, 1], [68423279, 3], [68466094, 5], [68509543, 7], [68553740, 9], [68598597, 11], [68643838, 13], [68689073, 15], [68733914, 17], [68778090, 19], [68821519, 21], [68864319, 23], [68906766, 1], [68949219, 3], [68992036, 5], [69035487, 7], [69079684, 9], [69124540, 11], [69169782, 13], [69215019, 15], [69259863, 17], [69304042, 19], [69347473, 21], [69390274, 23], [69432719, 1], [69475170, 3]];
+      var JIE_INFO = {1:["小寒",1],3:["立春",2],5:["啓蟄",3],7:["清明",4],9:["立夏",5],11:["芒種",6],13:["小暑",7],15:["立秋",8],17:["白露",9],19:["寒露",10],21:["立冬",11],23:["大雪",0]};
+      var JIE_DATE_SET = {};
+      var RISSHUN = {};
+      (function () {
+        for (var i = 0; i < JIEQI.length; i++) {
+          var day = Math.floor(JIEQI[i][0] / 1440);
+          JIE_DATE_SET[day] = true;
+          if (JIEQI[i][1] === 3) {
+            var c = civilFromDays(day);
+            RISSHUN[c[0]] = JIEQI[i][0];
+          }
+        }
+      })();
+
+      function daysFromCivil(y, m, d) {
+        y -= m <= 2 ? 1 : 0;
+        var era = Math.floor((y >= 0 ? y : y - 399) / 400);
+        var yoe = y - era * 400;
+        var doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;
+        var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+        return era * 146097 + doe - 719468;
+      }
+      function civilFromDays(z) {
+        z += 719468;
+        var era = Math.floor((z >= 0 ? z : z - 146096) / 146097);
+        var doe = z - era * 146097;
+        var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+        var y = yoe + era * 400;
+        var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+        var mp = Math.floor((5 * doy + 2) / 153);
+        var d = doy - Math.floor((153 * mp + 2) / 5) + 1;
+        var m = mp < 10 ? mp + 3 : mp - 9;
+        return [m <= 2 ? y + 1 : y, m, d];
+      }
+
+      var GAN = "甲乙丙丁戊己庚辛壬癸";
+      var ZHI = "子丑寅卯辰巳午未申酉戌亥";
+      var GAN_GOGYO = ["木","木","火","火","土","土","金","金","水","水"];
+      var GAN_YINYANG = ["陽","陰","陽","陰","陽","陰","陽","陰","陽","陰"];
+      var TSUHEN_NAMES = {sameT:"比肩",sameF:"劫財",gen_outT:"食神",gen_outF:"傷官",ctrl_outT:"偏財",ctrl_outF:"正財",ctrl_inT:"偏官",ctrl_inF:"正官",gen_inT:"偏印",gen_inF:"印綬"};
+      var SANMEI_STAR = {"比肩":"貫索星","劫財":"石門星","食神":"鳳閣星","傷官":"調舒星","偏財":"禄存星","正財":"司禄星","偏官":"車騎星","正官":"牽牛星","偏印":"龍高星","印綬":"玉堂星"};
+      var STAR_ONE = {
+        "貫索星":"こだわりと独立心","石門星":"協調と人との和","鳳閣星":"自然体と楽しむ心","調舒星":"繊細な感性と表現",
+        "禄存星":"面倒見と愛情","司禄星":"堅実さと蓄える力","車騎星":"行動力とスピード","牽牛星":"責任感と品格",
+        "龍高星":"探究心と変化","玉堂星":"知性と学び"
+      };
+      function tsuhen(dayTg, otherTg) {
+        var gogyo = ["木","火","土","金","水"];
+        var di = gogyo.indexOf(GAN_GOGYO[dayTg]), oi = gogyo.indexOf(GAN_GOGYO[otherTg]);
+        var sameYY = (dayTg % 2) === (otherTg % 2);
+        var rel;
+        if (di === oi) rel = "same";
+        else if ((di + 1) % 5 === oi) rel = "gen_out";
+        else if ((di + 2) % 5 === oi) rel = "ctrl_out";
+        else if ((oi + 1) % 5 === di) rel = "gen_in";
+        else rel = "ctrl_in";
+        return TSUHEN_NAMES[rel + (sameYY ? "T" : "F")];
+      }
+      var UNSEI_ORDER = ["長生","沐浴","冠帯","建禄","帝旺","衰","病","死","墓","絶","胎","養"];
+      var CHOSEI_ZHI = {0:11,1:6,2:2,3:9,4:2,5:9,6:5,7:0,8:8,9:3};
+      var JUDAI = {"胎":"天報星","養":"天印星","長生":"天貴星","沐浴":"天恍星","冠帯":"天南星","建禄":"天禄星","帝旺":"天将星","衰":"天堂星","病":"天胡星","死":"天極星","墓":"天庫星","絶":"天馳星"};
+      var JUDAI_ENERGY = {"天報星":3,"天印星":6,"天貴星":9,"天恍星":7,"天南星":10,"天禄星":11,"天将星":12,"天堂星":8,"天胡星":4,"天極星":2,"天庫星":5,"天馳星":1};
+      function unsei(dayTg, zhiIdx) {
+        var start = CHOSEI_ZHI[dayTg];
+        var step = dayTg % 2 === 0 ? (zhiIdx - start + 12) % 12 : (start - zhiIdx + 12) % 12;
+        return UNSEI_ORDER[step];
+      }
+      var ZOUKAN_SHICHU = {"子":[null,null,"癸"],"丑":["癸","辛","己"],"寅":["戊","丙","甲"],"卯":[null,null,"乙"],"辰":["乙","癸","戊"],"巳":["戊","庚","丙"],"午":["丙","己","丁"],"未":["丁","乙","己"],"申":["戊","壬","庚"],"酉":[null,null,"辛"],"戌":["辛","丁","戊"],"亥":["戊","甲","壬"]};
+      var ZOUKAN_28 = {"子":[["癸",null]],"丑":[["癸",9],["辛",3],["己",null]],"寅":[["戊",7],["丙",7],["甲",null]],"卯":[["乙",null]],"辰":[["乙",9],["癸",3],["戊",null]],"巳":[["戊",5],["庚",9],["丙",null]],"午":[["己",19],["丁",null]],"未":[["丁",9],["乙",3],["己",null]],"申":[["戊",10],["壬",3],["庚",null]],"酉":[["辛",null]],"戌":[["辛",9],["丁",3],["戊",null]],"亥":[["甲",12],["壬",null]]};
+      function zoukan28Pick(zhiChar, days) {
+        var acc = 0, arr = ZOUKAN_28[zhiChar];
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i][1] === null) return arr[i][0];
+          acc += arr[i][1];
+          if (days <= acc) return arr[i][0];
+        }
+        return arr[arr.length - 1][0];
+      }
+      function kuubou(dayIdx60) {
+        var gs = Math.floor(dayIdx60 / 10) * 10, present = {}, missing = [], k, i;
+        for (k = 0; k < 10; k++) present[(gs + k) % 12] = true;
+        for (i = 0; i < 12; i++) if (!present[i]) missing.push(ZHI[i]);
+        return missing;
+      }
+      function gzStr(tg, dz) { return GAN[tg] + ZHI[dz]; }
+
+      function compute(dateStr, timeStr, sex) {
+        var parts = dateStr.split("-"), y = +parts[0], m = +parts[1], d = +parts[2];
+        var hour = null, minute = 0;
+        if (timeStr) { var tp = timeStr.split(":"); hour = +tp[0]; minute = +tp[1]; }
+        var birthDays = daysFromCivil(y, m, d);
+        var birthSerial = birthDays * 1440 + (hour === null ? 720 : hour * 60 + minute);
+        var prev = null, next = null, i, row;
+        for (i = 0; i < JIEQI.length; i++) {
+          row = JIEQI[i];
+          if (row[0] <= birthSerial) prev = row;
+          if (row[0] > birthSerial) { next = row; break; }
+        }
+        if (!prev || !next) return null;
+        var prevJieDays = Math.floor(prev[0] / 1440);
+        var nextJieDays = Math.floor(next[0] / 1440);
+        var monthZhi = JIE_INFO[prev[1]][1];
+        var daysFromJie = birthDays - prevJieDays + 1;
+        var isJieDay = !!JIE_DATE_SET[birthDays];
+        var fortuneYear = (RISSHUN[y] !== undefined && birthSerial >= RISSHUN[y]) ? y : y - 1;
+        var yearIdx60 = ((fortuneYear - 4) % 60 + 60) % 60;
+        var yearTg = yearIdx60 % 10, yearDz = yearIdx60 % 12;
+        var tigerStart = {0:2,5:2,1:4,6:4,2:6,7:6,3:8,8:8,4:0,9:0}[yearTg];
+        var monthTg = (tigerStart + ((monthZhi - 2 + 12) % 12)) % 10;
+        var jdn = birthDays + 2440588;
+        var dayIdx60 = (((jdn + 49) % 60) + 60) % 60;
+        var dayTg = dayIdx60 % 10, dayDz = dayIdx60 % 12;
+        var hourPillar = null;
+        if (hour !== null) {
+          var hourZhi = Math.floor((hour + 1) / 2) % 12;
+          var ratStart = {0:0,5:0,1:2,6:2,2:4,7:4,3:6,8:6,4:8,9:8}[dayTg];
+          var hourTg = (ratStart + hourZhi) % 10;
+          hourPillar = {name:"時柱", gz: gzStr(hourTg, hourZhi), tg: GAN[hourTg], dz: ZHI[hourZhi], tsuhen: tsuhen(dayTg, hourTg), unsei: unsei(dayTg, hourZhi), zoukan: ZOUKAN_SHICHU[ZHI[hourZhi]].filter(Boolean)};
+        }
+        var raw = [["年柱", yearTg, yearDz], ["月柱", monthTg, monthZhi], ["日柱", dayTg, dayDz]];
+        var pillars = raw.map(function (r) {
+          var z = ZOUKAN_SHICHU[ZHI[r[2]]];
+          return {name: r[0], gz: gzStr(r[1], r[2]), tg: GAN[r[1]], dz: ZHI[r[2]],
+            tsuhen: r[0] === "日柱" ? "日主" : tsuhen(dayTg, r[1]),
+            unsei: unsei(dayTg, r[2]), zoukan: z.filter(Boolean)};
+        });
+        if (hourPillar) pillars.push(hourPillar);
+        var gogyoCount = {"木":0,"火":0,"土":0,"金":0,"水":0};
+        raw.forEach(function (r) {
+          gogyoCount[GAN_GOGYO[r[1]]]++;
+          gogyoCount[GAN_GOGYO[GAN.indexOf(ZOUKAN_SHICHU[ZHI[r[2]]][2])]]++;
+        });
+        if (hourPillar) {
+          gogyoCount[GAN_GOGYO[GAN.indexOf(hourPillar.tg)]]++;
+          gogyoCount[GAN_GOGYO[GAN.indexOf(ZOUKAN_SHICHU[hourPillar.dz][2])]]++;
+        }
+        var kb = kuubou(dayIdx60);
+        var daiun = null;
+        if (sex) {
+          var yearYang = yearTg % 2 === 0;
+          var forward = (yearYang && sex === "male") || (!yearYang && sex === "female");
+          var dd = forward ? nextJieDays - birthDays : birthDays - prevJieDays;
+          var startAge = Math.floor(dd / 3 + 0.5);
+          var monthIdx60 = 0;
+          for (i = 0; i < 60; i++) if (i % 10 === monthTg && i % 12 === monthZhi) monthIdx60 = i;
+          var steps = [];
+          for (var k = 1; k <= 8; k++) {
+            var idx = forward ? (monthIdx60 + k) % 60 : ((monthIdx60 - k) % 60 + 60) % 60;
+            steps.push({startAge: startAge + (k - 1) * 10, gz: gzStr(idx % 10, idx % 12), tsuhen: tsuhen(dayTg, idx % 10), unsei: unsei(dayTg, idx % 12)});
+          }
+          daiun = {forward: forward, startAge: startAge, steps: steps};
+        }
+        function sz(dzIdx) { return zoukan28Pick(ZHI[dzIdx], daysFromJie); }
+        var sanmei = {
+          north: SANMEI_STAR[tsuhen(dayTg, yearTg)],
+          south: SANMEI_STAR[tsuhen(dayTg, monthTg)],
+          east: SANMEI_STAR[tsuhen(dayTg, GAN.indexOf(sz(yearDz)))],
+          center: SANMEI_STAR[tsuhen(dayTg, GAN.indexOf(sz(monthZhi)))],
+          west: SANMEI_STAR[tsuhen(dayTg, GAN.indexOf(sz(dayDz)))]
+        };
+        function jusei(dzIdx) { var u = unsei(dayTg, dzIdx); var s = JUDAI[u]; return {star: s, unsei: u, energy: JUDAI_ENERGY[s]}; }
+        var early = jusei(yearDz), mid = jusei(monthZhi), late = jusei(dayDz);
+        return {
+          birthYear: y,
+          dayKanshi: gzStr(dayTg, dayDz),
+          dayGan: GAN[dayTg], dayGogyo: GAN_GOGYO[dayTg], dayYinyang: GAN_YINYANG[dayTg],
+          pillars: pillars, hasHour: hour !== null,
+          gogyoCount: gogyoCount, tenchusatsu: kb.join("") + "天中殺",
+          daiun: daiun, sanmei: sanmei,
+          judai: {early: early, mid: mid, late: late, total: early.energy + mid.energy + late.energy},
+          pillarsZhi: {year: ZHI[yearDz], month: ZHI[monthZhi], day: ZHI[dayDz]},
+          isJieDay: isJieDay
+        };
+      }
+
+      /* ===== 干支の住人60（体系名は正式決定後にこの1行だけ差し替え） ===== */
+      var SYSTEM_NAME = "干支の住人60";
+      var RESIDENTS = [{"no":1,"kanshi":"甲子","day_stem":"甲","day_stem_element":"木","day_stem_yinyang":"陽","day_branch":"子","season":"冬","name":"樹始","name_reading":"じゅし","epithet":"真冬の夜の大樹の守り手","attribute_color":"若芽の緑","setting":{"catchphrase":"静かな水辺で、まっすぐ伸びる人","summary":"学びを吸収して伸びる、芯のまっすぐな成長型。","personality_core":"水に育てられる大樹のように、知識や経験を吸収することで力をつけるタイプ。まっすぐ伸びようとする誠実さが核にある一方、沐浴の不安定さもあり、環境の「水質」（情報・人間関係）に左右されやすい繊細さを併せ持つ。","strengths":["吸収力と学習の速さ","筋を通す誠実さ","長期で伸び続ける成長力"],"weaknesses":["考えすぎて動き出しが遅い","環境が悪いと一気に萎れてしまう","プライドが高く、助けを求めるのが苦手"],"work_style":"研究・企画・専門職など、学びがそのまま力になる環境で強い。短期決戦より、時間をかけて育てる長期型の仕事で真価を発揮する。","love_tendency":"一途で真面目。言葉より態度で示すタイプで、相手の知性や誠実さに惹かれる。","money_tendency":"知識と資格への投資が回収できるタイプ。投機より、積み上げ型の資産形成と相性が良い。","health_tendency":"水と木のバランスが鍵。冷えと神経の疲れを溜めやすい傾向がある（五行の一般的傾向として）。","thinking_habit":"まず理屈と全体像を掴んでから動く。「なぜそうなるか」を納得できないと前に進めない。","roku_advice":"根を張る時期は、静かでいい。","good_match":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（沖）"}]}},{"no":2,"kanshi":"乙丑","day_stem":"乙","day_stem_element":"木","day_stem_yinyang":"陰","day_branch":"丑","season":"冬","name":"花蓄","name_reading":"かちく","epithet":"冬の終わりの草花の織り手","attribute_color":"若芽の緑","setting":{"catchphrase":"目立たずとも、着実に蓄える暮らしの実務家","summary":"しなやかで現実的。時間を味方につける貯蓄型。","personality_core":"草花のしなやかさと、大地に蓄える丑の堅実さを併せ持つ。派手さはないが、どんな環境にも根を張る適応力があり、衰の落ち着きが「無理をしない強さ」になっている。","strengths":["粘り強さと継続力","金銭・生活感覚の確かさ","どんな環境にも適応するしなやかさ"],"weaknesses":["我慢しすぎて本音を言うのが遅れる","変化を嫌って好機を逃すことがある","心配性で先回りしすぎる"],"work_style":"経理・管理・サポートなど、蓄積が評価される仕事で信頼される。コツコツ型の副業や貯蓄の仕組みづくりも得意。","love_tendency":"慎重で誠実。安心できる関係を時間をかけて育てる。尽くしすぎて自分が疲れないよう注意。","money_tendency":"60タイプの中でも屈指の貯蓄力。小さく確実に増やす方法と相性が良い。","health_tendency":"土の重さが滞りになりやすい傾向。胃腸の疲れとむくみに注意（五行の一般的傾向として）。","thinking_habit":"リスクを先に数える堅実派。石橋を叩くタイプだが、叩き終わったあとの歩みは強い。","roku_advice":"蓄えたものは、春に芽吹く。","good_match":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"}],"clash":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（沖）"}]}},{"no":3,"kanshi":"丙寅","day_stem":"丙","day_stem_element":"火","day_stem_yinyang":"陽","day_branch":"寅","season":"春","name":"陽萌","name_reading":"ようほう","epithet":"早春の太陽の番人","attribute_color":"茜","setting":{"catchphrase":"生まれたての勢いで場を照らす情熱家","summary":"明るさと推進力。燃え続ける燃料を持つスターター。","personality_core":"太陽の明るさに、長生の「生まれたての勢い」が乗ったタイプ。木が火を生む構造で、学びや人との出会いがそのまま情熱の燃料になる。裏表がなく、熱量で周囲を動かす。","strengths":["発信力と人を巻き込む力","裏表のなさ、明るさ","アイデアを形にする推進力"],"weaknesses":["飽きっぽく、途中で熱が冷めやすい","勢い任せの言動で失敗することがある","燃え尽きやすい"],"work_style":"営業・発信・企画の立ち上げ役。新規事業やイベントなど、始める力が必要な場で輝く。","love_tendency":"情熱的で直球。好き嫌いが顔に出る。自由を奪われると気持ちが冷めやすい。","money_tendency":"稼ぐ力は強いが、勢いの支出も多い。宵越しの金を持たない傾向に注意。","health_tendency":"火の過熱に注意。睡眠不足と目の疲れを溜めやすい傾向（五行の一般的傾向として）。","thinking_habit":"「まずやってみる」が先に来る。理屈より熱量と直感で判断する。","roku_advice":"燃える日は、風向きを見て。","good_match":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（六合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"壬申","name":"海結","relation":"申の住人（沖）"}]}},{"no":4,"kanshi":"丁卯","day_stem":"丁","day_stem_element":"火","day_stem_yinyang":"陰","day_branch":"卯","season":"春","name":"灯開","name_reading":"とうかい","epithet":"春の盛りの灯りの守り手","attribute_color":"茜","setting":{"catchphrase":"静かに照らす、感受性の灯り","summary":"人の心の機微を照らす、共感力の人。","personality_core":"芯のある木に灯る小さな炎のように、静かで温かい感受性が核。病の繊細さゆえに周囲の空気に影響されやすいが、その分、人の気持ちの変化を誰より早く察知できる。","strengths":["共感力と観察眼","美的センス","一対一で深い信頼を築く力"],"weaknesses":["気にしすぎて疲れてしまう","決断に時間がかかる","暗い環境に引っ張られやすい"],"work_style":"ケア・接客・デザイン・文章など、人の心に触れる仕事で力を出す。大人数より一対一の関係で真価を発揮する。","love_tendency":"ロマンチストで一途。言葉の温度を大切にする。駆け引きは苦手で、誠実な相手と相性が良い。","money_tendency":"大きく稼ぐより、心地よい暮らしのためにお金を使うタイプ。癒しのための衝動消費に注意。","health_tendency":"自律神経と睡眠のリズムを整えることが鍵になりやすい傾向（五行の一般的傾向として）。","thinking_habit":"論理より「しっくりくるか」で判断する。雰囲気と感情の流れを読むタイプ。","roku_advice":"小さな灯りほど、消えないように。","good_match":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（沖）"}]}},{"no":5,"kanshi":"戊辰","day_stem":"戊","day_stem_element":"土","day_stem_yinyang":"陽","day_branch":"辰","season":"春","name":"岳躍","name_reading":"がくやく","epithet":"春の終わりの山の主","attribute_color":"山吹","setting":{"catchphrase":"水を蓄える山のような、懐の深い自立者","summary":"どっしりした安定感と、内に秘めた野心。","personality_core":"山の安定感に、冠帯の「社会に出ていく意欲」が加わったタイプ。辰は水を蓄える土であり、外からは見えない懐の深さと、財や人を蓄える力を持つ。自立心が強く、自分の足で立つことにこだわる。","strengths":["信頼感と安定感","面倒見の良さ","長期戦に強い持久力"],"weaknesses":["頑固で融通が利きにくい","何でも抱え込みすぎる","変化への初動が重い"],"work_style":"管理職・調整役、不動産やインフラなど「基盤」を扱う仕事で要になれる。組織の土台を支える役割が向く。","love_tendency":"不器用だが誠実で、安定志向。結婚向きの信頼感がある一方、気持ちの表現は不足しがち。","money_tendency":"不動産・積立など、形に残る資産と相性が良い。蓄える力そのものは強い。","health_tendency":"土の滞りに注意。体重管理と胃腸のケアが鍵になりやすい傾向（五行の一般的傾向として）。","thinking_habit":"全体の安定を優先する。「みんなが困らないか」が判断の基準になりやすい。","roku_advice":"山は動かずして、道になる。","good_match":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"}],"clash":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（沖）"}]}},{"no":6,"kanshi":"己巳","day_stem":"己","day_stem_element":"土","day_stem_yinyang":"陰","day_branch":"巳","season":"夏","name":"野盛","name_reading":"やせい","epithet":"初夏の大地の耕し手","attribute_color":"山吹","setting":{"catchphrase":"陽の満ちた畑で、人を育てる実務家","summary":"面倒見と段取り力。育てる力のピークにいる人。","personality_core":"温かい大地に太陽の恵みが満ちる組み合わせで、帝旺は「育てる力のピーク」。面倒見の良さと実務の段取り力を兼ね備え、人の成長を自分の喜びにできるタイプ。","strengths":["面倒見の良さと包容力","実務の段取り力","人を育てる力"],"weaknesses":["世話を焼きすぎて干渉になってしまう","自分のことを後回しにする","抱え込んで疲弊しやすい"],"work_style":"教育・医療福祉・チーム運営など、育成と実務の両方が要る現場で強い。","love_tendency":"家庭的で尽くすタイプ。相手を育てるような関係になりやすい。甘えるのが下手な面がある。","money_tendency":"人のために使うお金が多くなりがち。自分の分を先に取り分ける意識を持つと安定する。","health_tendency":"働きすぎによる疲労の蓄積に注意。胃腸の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「誰かの役に立つか」が行動の基準。現場感覚と具体性を重視する。","roku_advice":"育てる前に、自分の畑も耕して。","good_match":[{"kanshi":"壬申","name":"海結","relation":"申の住人（六合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（沖）"}]}},{"no":7,"kanshi":"庚午","day_stem":"庚","day_stem_element":"金","day_stem_yinyang":"陽","day_branch":"午","season":"夏","name":"剣昼","name_reading":"けんちゅう","epithet":"真夏の昼の剣の鍛冶","attribute_color":"銀白","setting":{"catchphrase":"真夏の炎に鍛えられる剣","summary":"規律と試練の中で研がれる、ストイックな努力家。","personality_core":"剣が炎に鍛えられてこそ切れ味を持つように、規律や試練のある環境でこそ真価を発揮する。正官の「筋を通す」気質が核にあり、白黒をはっきりさせる潔さを持つ。沐浴の不安定さから、若い時期は荒さが出やすい。","strengths":["決断力と実行力","筋を通す正義感","修羅場での強さ"],"weaknesses":["言葉が鋭く、人を傷つけやすい","融通が利かない","オンとオフの切り替えが下手"],"work_style":"技術・専門職、規律ある組織で力を出す。鍛錬型のキャリア形成が向いている。","love_tendency":"一途で誠実だが不器用。厳しさと優しさのギャップに惹かれる人が多い。","money_tendency":"実力で稼ぐタイプ。無駄遣いは少ないが、道具や装備への投資は惜しまない。","health_tendency":"熱のこもりと乾燥に注意。呼吸器・皮膚のケアが鍵になりやすい傾向（五行の一般的傾向として）。","thinking_habit":"「正しいかどうか」で判断する。曖昧さを嫌い、結論をはっきりさせたがる。","roku_advice":"鍛える炎と、休む陰の両方を。","good_match":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（沖）"}]}},{"no":8,"kanshi":"辛未","day_stem":"辛","day_stem_element":"金","day_stem_yinyang":"陰","day_branch":"未","season":"夏","name":"珠実","name_reading":"しゅじつ","epithet":"夏の終わりの宝石の磨き手","attribute_color":"銀白","setting":{"catchphrase":"土の中で磨かれる、原石の宝石","summary":"繊細な美意識と、静かな努力の人。","personality_core":"宝石の原石が土の中で時間をかけて磨かれるように、プレッシャー（七殺）と時間を経て磨かれるタイプ。衰の落ち着いた気質があり、前に出て競うより、静かな環境でこそ本来の輝きが出る。美意識と完成度へのこだわりが核。","strengths":["美的センスと完成度へのこだわり","繊細な観察力","静かな努力を続けられる"],"weaknesses":["傷つきやすく、気にしすぎる","完璧主義で世に出すのが遅れる","プレッシャーに弱い時期がある"],"work_style":"デザイン・工芸・編集・品質管理など「磨く」仕事で評価される。作品を世に出す仕事と相性が良い。","love_tendency":"慎重で理想が高い。理解者にゆっくり心を開く。言葉の選び方に敏感。","money_tendency":"美しいもの・良いものへの支出が増えがち。ただし質への投資は回収できるタイプ。","health_tendency":"冷えとむくみ、肌の不調が出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「美しいか、整っているか」が基準。細部の乱れが気になって仕方ない。","roku_advice":"原石のままでも、光は中にある。","good_match":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"}],"clash":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（沖）"}]}},{"no":9,"kanshi":"壬申","day_stem":"壬","day_stem_element":"水","day_stem_yinyang":"陽","day_branch":"申","season":"秋","name":"海結","name_reading":"かいけつ","epithet":"初秋の大海の旅人","attribute_color":"紺","setting":{"catchphrase":"金の源から湧く、大河の始まり","summary":"知性と流れを持つ、スケールの大きな自由人。","personality_core":"申は水の長生＝大河の源。金の源から湧き出る水のように、知的好奇心と情報処理力に恵まれ、全体の流れを読む力を持つ。スケールの大きな構想を描ける一方、流れ続ける水らしく一箇所に留まるのが苦手。","strengths":["知的好奇心と情報処理力","場を読む適応力","大きな構想を描けるスケール感"],"weaknesses":["飽きて流れ去りやすい","約束や締切にルーズになりがち","考えが先行して手が止まる"],"work_style":"企画・IT・流通、旅や移動のある仕事。情報と人をつなぐ役割で強い。","love_tendency":"自由を大切にし、束縛を嫌う。知的な会話ができる相手に惹かれる。","money_tendency":"流動性が高く、入るのも出るのも大きい。仕組み化しないと手元に残りにくい。","health_tendency":"水の巡りが鍵。冷えと生活リズムの乱れに注意（五行の一般的傾向として）。","thinking_habit":"全体の流れと勢いを読む。「今は流れる時期か、溜める時期か」で動くタイプ。","roku_advice":"流れを読む人は、流れに溺れない。","good_match":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（六合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（沖）"}]}},{"no":10,"kanshi":"癸酉","day_stem":"癸","day_stem_element":"水","day_stem_yinyang":"陰","day_branch":"酉","season":"秋","name":"露穫","name_reading":"ろかく","epithet":"秋の盛りの雨露の届け手","attribute_color":"紺","setting":{"catchphrase":"金から生まれる、澄んだ雨露","summary":"静かに浸透する、鋭い観察者。","personality_core":"金属の表面に結ぶ澄んだ水滴のように、静かで正確な観察眼が核。病の繊細さは、情報の正確さへのこだわりと、場の細部を見逃さない注意力に変換されている。目立たずとも、隅々まで潤す力がある。","strengths":["鋭い観察力と分析力","静かな献身","情報の正確さへのこだわり"],"weaknesses":["神経質になりやすい","自己表現が控えめで損をしがち","考えすぎて好機を逃す"],"work_style":"分析・リサーチ・編集、医療や精密分野など、正確さが価値になる仕事で力を出す。","love_tendency":"静かで深い愛情。相手をよく見ているが、気持ちを言葉にするのが遅い。","money_tendency":"堅実で無駄がない。情報収集を活かした小さな投資と相性が良い。","health_tendency":"自律神経と睡眠、冷えに注意。繊細さが体調に出やすい傾向（五行の一般的傾向として）。","thinking_habit":"データと事実を集めてから判断する。「なんとなく」を信用しないタイプ。","roku_advice":"静かな水ほど、深く潤す。","good_match":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（沖）"}]}},{"no":11,"kanshi":"甲戌","day_stem":"甲","day_stem_element":"木","day_stem_yinyang":"陽","day_branch":"戌","season":"秋","name":"樹守","name_reading":"じゅしゅ","epithet":"秋の終わりの大樹の守り手","attribute_color":"若芽の緑","setting":{"catchphrase":"実りの秋に根を守る、頼れる番人","summary":"穏やかな守り手。蓄えたものを守り、人を育てる力。","personality_core":"秋の終わり、大樹が実を落として根を守る季節の人。偏財の現実的な感覚と、養の「育てる」気質が合わさり、人や財産を守り育てることに力を発揮する。戌は火の気を蔵する土で、内に傷官の情熱と表現欲も秘めている。","strengths":["守り育てる力","現実的な金銭感覚","面倒見の良さ"],"weaknesses":["心配性で抱え込みやすい","変化を嫌う","頑固な一面がある"],"work_style":"管理・保守・教育など、守り育てる役割で信頼される。資産管理や後進の育成でも力を発揮する。","love_tendency":"安定志向で誠実。家庭的で、相手を守ろうとする気持ちが強い。気持ちの表現は控えめ。","money_tendency":"偏財らしく運用や副収入の感覚がある一方、養の堅実さで守りも固い蓄財型。","health_tendency":"土の重さと乾燥が滞りになりやすい傾向。胃腸と関節のケアが鍵（五行の一般的傾向として）。","thinking_habit":"「守れるかどうか」「長く続くか」を基準に判断する堅実派。","roku_advice":"守ることも、立派な前進。","good_match":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"}],"clash":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（沖）"}]}},{"no":12,"kanshi":"乙亥","day_stem":"乙","day_stem_element":"木","day_stem_yinyang":"陰","day_branch":"亥","season":"冬","name":"花種","name_reading":"かしゅ","epithet":"初冬の草花の織り手","attribute_color":"若芽の緑","setting":{"catchphrase":"種に水を含む、静かな準備の人","summary":"静かに力を蓄える、内省と準備の人。","personality_core":"初冬、種が水を含んで春を待つ姿。正印の学びと吸収、十二運「死」の静けさが合わさり、外向きの活動よりも内面の充実で力をつけるタイプ。しなやかな草花らしく、静かな環境でこそ伸びる。内に劫財の芯の強さも持ち、静かだが決めるところは決める。","strengths":["吸収力と想像力","静かな集中力","人の痛みが分かる優しさ"],"weaknesses":["内にこもりやすい","決断を先延ばしにしがち","周囲の空気に影響されやすい"],"work_style":"研究・創作・カウンセリングなど、静かな集中が活きる仕事。一人の時間があると質が上がる。","love_tendency":"ロマンチストで一途。心の距離が近い関係を求める。相手に合わせすぎないよう注意。","money_tendency":"大きく稼ぐより、知識への投資が後で効くタイプ。衝動買いより計画型が合う。","health_tendency":"水の冷えと巡りが鍵。冷えと睡眠の質に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"感じ取ってから考える。直感と内省を大切にするタイプ。","roku_advice":"種の時間は、無駄じゃない。","good_match":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（六合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（沖）"}]}},{"no":13,"kanshi":"丙子","day_stem":"丙","day_stem_element":"火","day_stem_yinyang":"陽","day_branch":"子","season":"冬","name":"陽始","name_reading":"ようし","epithet":"真冬の夜の太陽の番人","attribute_color":"茜","setting":{"catchphrase":"夜の水面に映る、規律ある太陽","summary":"明るさの中に、節度と責任感を持つ人。","personality_core":"真冬の夜の水面に映る太陽。正官の規律が太陽の奔放さを整え、明るさと責任感を両立させる。胎は「生まれる前の可能性」で、内に大きな計画や夢を宿しているタイプ。","strengths":["責任感と統率力","明るさと節度の両立","計画を立てる力"],"weaknesses":["プレッシャーに弱い面がある","本音を抑えがち","理想と現実の差に悩みやすい"],"work_style":"管理職・公的な役割・教育など、信頼が物を言う場で強い。","love_tendency":"誠実で真面目。筋の通った関係を好み、相手にも誠実さを求める。","money_tendency":"計画的で堅実。信用を大切にするため、危ない橋は渡らない。","health_tendency":"火と水のせめぎ合い。循環の負担と冷えの両方に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「社会的に正しいか」「責任を果たせるか」を基準に考える。","roku_advice":"夜が深いほど、朝日はありがたい。","good_match":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（沖）"}]}},{"no":14,"kanshi":"丁丑","day_stem":"丁","day_stem_element":"火","day_stem_yinyang":"陰","day_branch":"丑","season":"冬","name":"灯蓄","name_reading":"とうちく","epithet":"冬の終わりの灯りの守り手","attribute_color":"茜","setting":{"catchphrase":"冬の蔵に灯る、小さく確かな灯り","summary":"穏やかで温かい、蓄える力のある癒し手。","personality_core":"冬の蔵の中で静かに灯る灯火。食神の穏やかさと、墓の「蓄える」力が合わさり、暮らしを豊かに整える実務感覚と温かさを持つ。内に七殺の緊張もあり、穏やかさの裏側は頑張り屋で真面目。","strengths":["穏やかさと温かさ","暮らしを整える実務力","コツコツ蓄える力"],"weaknesses":["自分のことは後回しにしがち","心配性","変化への腰が重い"],"work_style":"食・暮らし・サポート系の仕事や、事務・管理など蓄積が活きる仕事で信頼される。","love_tendency":"家庭的で献身的。穏やかな日常を一緒に作れる相手と相性が良い。","money_tendency":"食神の穏やかな稼ぎと、墓の蓄積力。生活密着型の収入と堅実な貯蓄が合う。","health_tendency":"土の滞りと冷えに注意。胃腸の疲れを溜めやすい傾向（五行の一般的傾向として）。","thinking_habit":"「みんなが安心できるか」「無理なく続けられるか」で考える。","roku_advice":"小さな灯りは、蔵いっぱいを温める。","good_match":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"}],"clash":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（沖）"}]}},{"no":15,"kanshi":"戊寅","day_stem":"戊","day_stem_element":"土","day_stem_yinyang":"陽","day_branch":"寅","season":"春","name":"岳萌","name_reading":"がくほう","epithet":"早春の山の主","attribute_color":"山吹","setting":{"catchphrase":"早春の厳しさに挑む、成長する山","summary":"プレッシャーを成長に変える、開拓者気質の人。","personality_core":"早春の山に、新芽が厳しさへ挑む姿。七殺の外圧や厳しさが山を甘やかさず、大きく育てる。長生の伸びやかさがあり、試練のある環境でこそ成長するタイプ。内に比肩の自立心も強い。","strengths":["打たれ強さ","開拓精神","責任感の強さ"],"weaknesses":["頑固で人の助けを借りたがらない","プレッシャーを溜め込む","融通が利きにくい"],"work_style":"新規開拓・現場のリーダー、不動産やインフラなど体を張る場で強い。","love_tendency":"不器用だが頼りがいがある。相手を守る意識が強い。","money_tendency":"実力と信用で稼ぐタイプ。リスクを取っても回収しようとする執念がある。","health_tendency":"土と木のせめぎ合い。胃腸と筋肉・関節の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「乗り越えられるか」で物事を見る。厳しさを前提に計画するタイプ。","roku_advice":"厳しい斜面ほど、根は深くなる。","good_match":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（六合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"壬申","name":"海結","relation":"申の住人（沖）"}]}},{"no":16,"kanshi":"己卯","day_stem":"己","day_stem_element":"土","day_stem_yinyang":"陰","day_branch":"卯","season":"春","name":"野開","name_reading":"やかい","epithet":"春の盛りの大地の耕し手","attribute_color":"山吹","setting":{"catchphrase":"春風に耕される、しなやかな畑","summary":"人の成長を支える、柔らかな支援者。","personality_core":"春の畑は、芽吹く草花（七殺）に耕されてこそ豊かになる。外からの刺激や人の期待が、この人を育てる原動力。病の繊細さは、人の痛みや場の空気を読み取る感性として働き、支援者としての資質になる。","strengths":["人を育てる感性","柔軟な対応力","場の空気を読む力"],"weaknesses":["人の期待に応えすぎて疲れやすい","自分軸が揺らぎやすい","断るのが苦手"],"work_style":"教育・福祉・人事・サポートなど、人を支える仕事。チームの潤滑油になれる。","love_tendency":"優しく尽くすタイプ。相手に合わせがちなので、自分の希望も伝えることが鍵。","money_tendency":"人のために使うお金が多くなりがち。自動で貯まる仕組みを作ると合う。","health_tendency":"木と土のバランスが鍵。胃腸と神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「相手はどう感じるか」を先に考えるタイプ。","roku_advice":"耕されることも、育つこと。","good_match":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（沖）"}]}},{"no":17,"kanshi":"庚辰","day_stem":"庚","day_stem_element":"金","day_stem_yinyang":"陽","day_branch":"辰","season":"春","name":"剣躍","name_reading":"けんやく","epithet":"春の終わりの剣の鍛冶","attribute_color":"銀白","setting":{"catchphrase":"水を蓄えた土に眠る、磨かれ待ちの剣","summary":"内に技術と財産を蓄える、堅実な職人肌。","personality_core":"辰は水を蓄える湿った土。その土に生まれる金は、掘り出され、磨かれるのを待つ原石。偏印の独自の学びと養の育成力が合わさり、コツコツと技術を蓄える職人タイプ。内に傷官の表現欲も秘めている。","strengths":["技術の蓄積力","堅実な金銭感覚","独自の工夫力"],"weaknesses":["頑固で表に出たがらない","蓄えすぎて動けなくなることがある","口が重い"],"work_style":"技術職・職人・研究開発など、蓄積が物を言う仕事で力を出す。","love_tendency":"不器用だが誠実で安定志向。時間をかけて信頼を築くタイプ。","money_tendency":"正財の堅実さがあり、蓄財力が高い。無駄遣いを嫌う。","health_tendency":"土の湿りと金の乾燥の両面。呼吸器と胃腸のケアが鍵になりやすい傾向（五行の一般的傾向として）。","thinking_habit":"「実物・実績があるか」で判断する現実派。","roku_advice":"原石は、眠る時間も仕事のうち。","good_match":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"}],"clash":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（沖）"}]}},{"no":18,"kanshi":"辛巳","day_stem":"辛","day_stem_element":"金","day_stem_yinyang":"陰","day_branch":"巳","season":"夏","name":"珠盛","name_reading":"しゅせい","epithet":"初夏の宝石の磨き手","attribute_color":"銀白","setting":{"catchphrase":"初夏の炎に磨かれる、凛とした宝石","summary":"品格と美意識。鍛えられて輝くタイプ。","personality_core":"宝石は炎にあぶられてこそ曇りが取れる。正官の品格と規律が辛の美意識と合わさり、凛とした完成度を求める人。十二運「死」の静けさがあり、内面の世界を深く持ち、表には出さない思慮がある。","strengths":["美意識と完成度へのこだわり","品格と礼儀","静かな集中力"],"weaknesses":["完璧主義で自分に厳しい","神経質になりやすい","本音を見せたがらない"],"work_style":"デザイン・美容・品質管理など、完成度が問われる仕事で輝く。","love_tendency":"理想が高く、品のある相手に惹かれる。距離感を大切にする。","money_tendency":"質の良いものに投資するタイプ。見栄より本物志向。","health_tendency":"火と金のせめぎ合い。皮膚・呼吸器と、熱のこもりに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「美しいか、正しいか」で判断するタイプ。","roku_advice":"磨かれる痛みは、輝きの途中。","good_match":[{"kanshi":"壬申","name":"海結","relation":"申の住人（六合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（沖）"}]}},{"no":19,"kanshi":"壬午","day_stem":"壬","day_stem_element":"水","day_stem_yinyang":"陽","day_branch":"午","season":"夏","name":"海昼","name_reading":"かいちゅう","epithet":"真夏の昼の大海の旅人","attribute_color":"紺","setting":{"catchphrase":"真夏の海に映る太陽、稼ぐ力の自由人","summary":"活動的で経済感覚のある、行動派の自由人。","personality_core":"真夏の太陽を映して輝く大海。正財の確かな経済感覚と正官の節度が、壬の自由さに「稼ぐ力」と「信用」を与える。胎は可能性の芽で、新しい企てを次々に宿すタイプ。","strengths":["経済感覚と行動力","社交性","信用を築く力"],"weaknesses":["忙しさで息切れしやすい","広く浅くなりがち","お金の出入りが激しい"],"work_style":"営業・流通・起業など、動いて稼ぐ仕事で強い。海や旅に関わる場も合う。","love_tendency":"明るく社交的。経済観念の合う相手と安定した関係を築ける。","money_tendency":"正財型の堅実な稼ぎ。活動量に比例して収入が伸びるタイプ。","health_tendency":"水と火のバランスが鍵。循環の負担と、熱による疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「実利があるか、信用になるか」で動くタイプ。","roku_advice":"大海も、昼はまぶしく照らされる。","good_match":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（沖）"}]}},{"no":20,"kanshi":"癸未","day_stem":"癸","day_stem_element":"水","day_stem_yinyang":"陰","day_branch":"未","season":"夏","name":"露実","name_reading":"ろじつ","epithet":"夏の終わりの雨露の届け手","attribute_color":"紺","setting":{"catchphrase":"夏の土に染み込む、静かな雨","summary":"静かに染み込む浸透力と、蓄える力のある人。","personality_core":"夏の乾いた土に染み込む雨。七殺の圧が雨を地中深く押し込み、墓の蓄積力と合わさって、静かに確実に力を貯めていくタイプ。内に食神の穏やかさもあり、表向きは柔らかく穏やか。","strengths":["浸透力と継続力","蓄える力","穏やかさ"],"weaknesses":["我慢を溜め込みやすい","自己主張が弱い","動き出しが遅い"],"work_style":"研究・介護・農業・裏方の専門職など、継続が評価される仕事で力を出す。","love_tendency":"献身的で安定志向。静かな日常を大切にするタイプ。","money_tendency":"偏財の機会を掴む感覚と、墓の蓄積力。コツコツ型の資産形成が合う。","health_tendency":"土と水の滞りに注意。むくみと胃腸の疲れを溜めやすい傾向（五行の一般的傾向として）。","thinking_habit":"「長く続くか、深く染み込むか」で考える長期派。","roku_advice":"染み込む雨は、土の奥まで届く。","good_match":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"}],"clash":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（沖）"}]}},{"no":21,"kanshi":"甲申","day_stem":"甲","day_stem_element":"木","day_stem_yinyang":"陽","day_branch":"申","season":"秋","name":"樹結","name_reading":"じゅけつ","epithet":"初秋の大樹の守り手","attribute_color":"若芽の緑","setting":{"catchphrase":"初秋の試練に鍛えられる大樹","summary":"厳しい環境でこそ伸びる、芯の強い実力派。","personality_core":"初秋、金の風が吹く頃の大樹。七殺の厳しい風が枝を揺らし、絶には「一度リセットされる」気配もあるが、大樹は切られても根から芽吹く。試練を成長の材料に変える再生力が核にある。内に偏印の学びと偏財の現実感覚も持つ。","strengths":["再生力と粘り強さ","現実的な実務感覚","厳しさへの耐性"],"weaknesses":["プレッシャーで硬くなりやすい","人を頼るのが苦手","頑固な一面がある"],"work_style":"厳しい現場・専門職、再建や立て直しの役割で強い。","love_tendency":"不器用だが真剣。試練を一緒に越える相手と関係が深まる。","money_tendency":"偏財の感覚があり、実力で稼ぐタイプ。無駄を嫌う。","health_tendency":"金と木のせめぎ合い。関節・筋肉の張りと、神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「生き残れるか、本物かどうか」で判断するタイプ。","roku_advice":"揺れる枝ほど、根は太る。","good_match":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（六合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（沖）"}]}},{"no":22,"kanshi":"乙酉","day_stem":"乙","day_stem_element":"木","day_stem_yinyang":"陰","day_branch":"酉","season":"秋","name":"花穫","name_reading":"かかく","epithet":"秋の盛りの草花の織り手","attribute_color":"若芽の緑","setting":{"catchphrase":"秋の刃に磨かれる、繊細な実り","summary":"緊張感の中で実を結ぶ、繊細で芯のある人。","personality_core":"秋の盛り、金の刃（七殺）の下で実を結ぶ草花。絶の緊張感があり、常に瀬戸際に立つような繊細さが、独特の集中力と完成度を生む。草花のしなやかさと、実を結ぶ芯の強さが同居する。","strengths":["集中力と完成度","危機感が生む推進力","しなやかな強さ"],"weaknesses":["緊張が続きやすい","神経質になりやすい","自分を追い込みがち"],"work_style":"締切や品質が厳しい仕事、美容・工芸など繊細さが価値になる場で力を出す。","love_tendency":"一途で真剣。相手に誠実さと清潔感を求める。","money_tendency":"実力で確実に得るタイプ。無駄遣いは少ない。","health_tendency":"金と木のバランスが鍵。呼吸器・皮膚と、緊張からくる疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「今やらなければ」という切迫感で動くタイプ。","roku_advice":"実る前のざわめきも、秋の味。","good_match":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（沖）"}]}},{"no":23,"kanshi":"丙戌","day_stem":"丙","day_stem_element":"火","day_stem_yinyang":"陽","day_branch":"戌","season":"秋","name":"陽守","name_reading":"ようしゅ","epithet":"秋の終わりの太陽の番人","attribute_color":"茜","setting":{"catchphrase":"秋の夕日に実る、温かい太陽","summary":"穏やかな表現力と、守る力を持つ人。","personality_core":"秋の終わりの夕日のような太陽。食神の穏やかな表現力と、墓の蓄積力が合わさり、楽しみや実りを蓄えて人に分け与えるタイプ。内に正財の堅実さもあり、楽しさと実務のバランスが取れている。","strengths":["表現力と温かさ","蓄える力","堅実さ"],"weaknesses":["楽しさ優先で後回しにしがち","抱え込みやすい","燃え尽きに注意"],"work_style":"食・エンタメ・教育など、人を楽しませる仕事。蓄積型の事業も合う。","love_tendency":"温かく楽しい関係を作る。家庭的で安定志向。","money_tendency":"正財の堅実な稼ぎと、蓄える力。楽しみへの支出も上手なタイプ。","health_tendency":"土の滞りに注意。胃腸の疲れと、火の燃え尽き感が出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「楽しいか、実りがあるか」で考えるタイプ。","roku_advice":"夕日の温かさも、太陽の仕事。","good_match":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"}],"clash":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（沖）"}]}},{"no":24,"kanshi":"丁亥","day_stem":"丁","day_stem_element":"火","day_stem_yinyang":"陰","day_branch":"亥","season":"冬","name":"灯種","name_reading":"とうしゅ","epithet":"初冬の灯りの守り手","attribute_color":"茜","setting":{"catchphrase":"初冬の水辺に灯る、静かな灯り","summary":"静かな知性と責任感。内に可能性を宿す人。","personality_core":"初冬の水辺に灯る小さな灯り。正官の責任感が灯りに「消えてはいけない」という使命感を与え、正印の学びが燃料になる。胎は可能性の芽で、静かな環境で思索を深めるタイプ。","strengths":["責任感","学ぶ力","静かな思索力"],"weaknesses":["心配性","プレッシャーを抱え込みやすい","行動が慎重すぎる"],"work_style":"研究・教育・事務・専門職など、正確さと信頼が要る仕事で力を出す。","love_tendency":"誠実で真面目。静かに深まっていく関係を好む。","money_tendency":"堅実で計画的。知識への投資が実を結ぶタイプ。","health_tendency":"水と火のせめぎ合い。冷えと神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「正しいか、約束を守れるか」を基準に考えるタイプ。","roku_advice":"小さな灯りほど、大事に運ぶ。","good_match":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（六合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（沖）"}]}},{"no":25,"kanshi":"戊子","day_stem":"戊","day_stem_element":"土","day_stem_yinyang":"陽","day_branch":"子","season":"冬","name":"岳始","name_reading":"がくし","epithet":"真冬の夜の山の主","attribute_color":"山吹","setting":{"catchphrase":"真冬の水を蓄える、静かな山","summary":"静かに財と力を蓄える、堅実な実務家。","personality_core":"真冬の夜、水を静かに蓄える山。正財の堅実な経済感覚が山の安定感と結びつき、目立たず確実に蓄える力になる。胎は可能性の芽で、内に次の計画を温めている。","strengths":["蓄財力","安定感","計画性"],"weaknesses":["動きが慎重すぎる","頑固な一面がある","本音を表に出さない"],"work_style":"財務・管理・不動産など、蓄積と管理の仕事で信頼される。","love_tendency":"誠実で安定志向。経済観念の合う相手と長く続く関係を築く。","money_tendency":"正財の堅実さそのもの。小さく確実に増やすのが得意。","health_tendency":"水と土のバランスが鍵。冷えと胃腸の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「確実に残るか」で判断するタイプ。","roku_advice":"静かな山ほど、深く蓄える。","good_match":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（沖）"}]}},{"no":26,"kanshi":"己丑","day_stem":"己","day_stem_element":"土","day_stem_yinyang":"陰","day_branch":"丑","season":"冬","name":"野蓄","name_reading":"やちく","epithet":"冬の終わりの大地の耕し手","attribute_color":"山吹","setting":{"catchphrase":"冬の大地に根を張る、粘りの実務家","summary":"地道さと粘り強さ。蓄積のスペシャリスト。","personality_core":"冬の終わりの畑のように、寒さの中で静かに養分を蓄える大地。比肩の自立心と墓の蓄積力が合わさり、自分のペースで確実に積み上げていく。内に偏財の現実感覚と食神の穏やかさも持ち合わせる。","strengths":["粘り強さ","蓄積力","自立心"],"weaknesses":["頑固で変化が苦手","抱え込みやすい","ペースがゆっくり"],"work_style":"農業・経理・管理・製造など、蓄積が評価される仕事で力を出す。","love_tendency":"誠実で安定志向。時間をかけて信頼を築くタイプ。","money_tendency":"蓄える力は60タイプの中でも屈指。コツコツ型の資産形成が合う。","health_tendency":"土の滞りに注意。胃腸の疲れとむくみが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「続けられるか、無理がないか」で考えるタイプ。","roku_advice":"大地は急がない。でも、裏切らない。","good_match":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"}],"clash":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（沖）"}]}},{"no":27,"kanshi":"庚寅","day_stem":"庚","day_stem_element":"金","day_stem_yinyang":"陽","day_branch":"寅","season":"春","name":"剣萌","name_reading":"けんほう","epithet":"早春の剣の鍛冶","attribute_color":"銀白","setting":{"catchphrase":"早春の風に挑む、若い剣","summary":"挑戦と成長のエネルギーを持つ、開拓型の剣士。","personality_core":"早春の風の中に立つ若い剣。偏財の機会と七殺の圧が、剣を研ぐ砥石になる。絶の緊張感は「ここから始まる」再出発のエネルギーでもあり、挑戦の多い環境でこそ研がれていく。偏印の独自の学びも燃料になる。","strengths":["挑戦心","再生力","独自の学びの速さ"],"weaknesses":["荒さが出やすい","継続が苦手な面がある","人と衝突しやすい"],"work_style":"新規事業・営業、スポーツや現場系など、挑戦の多い場で強い。","love_tendency":"直球で情熱的。刺激のある関係に惹かれる。","money_tendency":"偏財らしく機会を掴む力がある。お金の出入りは激しめ。","health_tendency":"木と金のせめぎ合い。関節・筋肉と、神経の高ぶりに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「勝てるか、伸びるか」で動くタイプ。","roku_advice":"若い剣は、挑むほど研がれる。","good_match":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（六合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"壬申","name":"海結","relation":"申の住人（沖）"}]}},{"no":28,"kanshi":"辛卯","day_stem":"辛","day_stem_element":"金","day_stem_yinyang":"陰","day_branch":"卯","season":"春","name":"珠開","name_reading":"しゅかい","epithet":"春の盛りの宝石の磨き手","attribute_color":"銀白","setting":{"catchphrase":"春の扉を開く、揺れる宝石","summary":"繊細な美意識と、確かな現実感覚を持つ人。","personality_core":"春の盛り、木の扉の前で揺れる宝石。偏財の現実感覚が美意識に「活かす・届ける」という視点を与える。絶の緊張感があり環境の変化に敏感だが、その繊細さが独特のセンスと観察力になる。","strengths":["センスと美意識","現実感覚","繊細な観察力"],"weaknesses":["環境に左右されやすい","神経質になりやすい","決断に迷いやすい"],"work_style":"デザイン・販売・接客など、センスと現実感覚の両方が活きる仕事で力を出す。","love_tendency":"ロマンチックで繊細。雰囲気と心地よさを大切にする。","money_tendency":"偏財の感覚で機会を掴む。センスを収入に変えられるタイプ。","health_tendency":"木と金のバランスが鍵。呼吸器・皮膚と、神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「美しく、かつ実利があるか」で判断するタイプ。","roku_advice":"揺れる光も、宝石の表情。","good_match":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（沖）"}]}},{"no":29,"kanshi":"壬辰","day_stem":"壬","day_stem_element":"水","day_stem_yinyang":"陽","day_branch":"辰","season":"春","name":"海躍","name_reading":"かいやく","epithet":"春の終わりの大海の旅人","attribute_color":"紺","setting":{"catchphrase":"堰を越えて流れ出す、大河の力","summary":"蓄えた力を一気に放つ、ダイナミックな人。","personality_core":"辰は水を蓄える土。その堰を越えて流れ出す大河のように、七殺の圧と墓の蓄積が、壬に「溜めてから一気に放つ」ダイナミズムを与える。内に傷官の表現力と劫財の独立心も強く、表に出るときの迫力が大きい。","strengths":["蓄積力と爆発力","表現力","独立心"],"weaknesses":["溜め込みすぎて一気に爆発しやすい","気分の波がある","約束にルーズな面がある"],"work_style":"企画・表現・起業など、波のある仕事や大きなプロジェクトに向く。","love_tendency":"情熱的で自由。束縛を嫌い、対等な関係を求める。","money_tendency":"お金の出入りが大きい。仕組み化すると安定するタイプ。","health_tendency":"水と土の滞りに注意。むくみと、気分の波による疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「溜める時期か、放つ時期か」で動くタイプ。","roku_advice":"堰を越える流れは、誰にも止められない。","good_match":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"}],"clash":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（沖）"}]}},{"no":30,"kanshi":"癸巳","day_stem":"癸","day_stem_element":"水","day_stem_yinyang":"陰","day_branch":"巳","season":"夏","name":"露盛","name_reading":"ろせい","epithet":"初夏の雨露の届け手","attribute_color":"紺","setting":{"catchphrase":"初夏の炎に蒸発しない、賢い雨","summary":"知恵と節度で身を守る、しなやかな実務家。","personality_core":"初夏の強い日差しの下に降る雨。正財の堅実さと正官の節度が、癸の繊細さに「賢く身を守る」知恵を与える。胎は可能性の芽で、静かに次の手を温めている。正印の学びも支えになる。","strengths":["賢さと節度","堅実な金銭感覚","学ぶ力"],"weaknesses":["慎重すぎて好機を逃すことがある","心配性","本音を隠しがち"],"work_style":"事務・財務・医療や専門職など、正確さと信頼が要る仕事で力を出す。","love_tendency":"誠実で安定志向。信頼できる相手と静かに深まっていく。","money_tendency":"正財型の堅実な稼ぎと貯蓄。無駄遣いが少ないタイプ。","health_tendency":"火と水のせめぎ合い。熱と乾燥、自律神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「安全か、確実か」を先に確かめるタイプ。","roku_advice":"賢い雨は、降る場所を選ぶ。","good_match":[{"kanshi":"壬申","name":"海結","relation":"申の住人（六合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（沖）"}]}},{"no":31,"kanshi":"甲午","day_stem":"甲","day_stem_element":"木","day_stem_yinyang":"陽","day_branch":"午","season":"夏","name":"樹昼","name_reading":"じゅちゅう","epithet":"真夏の昼の大樹の守り手","attribute_color":"若芽の緑","setting":{"catchphrase":"真夏の陽に挑む、表現する大樹","summary":"表現力と行動力。真っ向勝負の情熱家。","personality_core":"真夏の強い日差しの下で伸びる大樹。傷官の表現力と反骨心が、甲のまっすぐさに「自分の言葉で立つ」強さを与える。十二運「死」の静けさもあり、熱さの内側に一歩引いて見る冷静さを持つ。正財の現実感覚が足元を支える。","strengths":["表現力と発信力","行動力","現実感覚"],"weaknesses":["言葉が強くなりやすい","権威に反発しがち","燃え尽きに注意"],"work_style":"発信・営業・クリエイティブなど、表現が力になる仕事で強い。","love_tendency":"情熱的で直球。対等で刺激のある関係を好む。","money_tendency":"正財の堅実さと、表現で稼ぐ力。活動量が収入に直結するタイプ。","health_tendency":"火と木のせめぎ合い。熱のこもりと目の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「自分の言葉で言えるか」で判断するタイプ。","roku_advice":"陽に挑む枝は、影も作れる。","good_match":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（沖）"}]}},{"no":32,"kanshi":"乙未","day_stem":"乙","day_stem_element":"木","day_stem_yinyang":"陰","day_branch":"未","season":"夏","name":"花実","name_reading":"かじつ","epithet":"夏の終わりの草花の織り手","attribute_color":"若芽の緑","setting":{"catchphrase":"夏の終わりに実を結ぶ、暮らしの名手","summary":"実務力と温かさ。実を結ぶ暮らし上手。","personality_core":"夏の終わり、土の恵みを受けて実を結ぶ草花。偏財の現実感覚と食神の穏やかさ、養の育成力が合わさり、暮らしと仕事の両方を実らせる名手。内に比肩の芯もあり、柔らかいが自分の軸はしっかり持っている。","strengths":["実務力","人を育てる力","確かな金銭感覚"],"weaknesses":["世話を焼きすぎる","自分のことが後回しになりがち","心配性"],"work_style":"食・暮らし・教育・販売など、実務と温かさが活きる仕事で力を出す。","love_tendency":"家庭的で温かい。日常を一緒に育てる関係を好む。","money_tendency":"偏財の感覚と堅実さ。生活密着型の収入が安定するタイプ。","health_tendency":"土の滞りに注意。胃腸の疲れとむくみが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「実りがあるか、無理なく続けられるか」で考えるタイプ。","roku_advice":"実は、静かに結ばれる。","good_match":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"}],"clash":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（沖）"}]}},{"no":33,"kanshi":"丙申","day_stem":"丙","day_stem_element":"火","day_stem_yinyang":"陽","day_branch":"申","season":"秋","name":"陽結","name_reading":"ようけつ","epithet":"初秋の太陽の番人","attribute_color":"茜","setting":{"catchphrase":"初秋の風を読む、賢い太陽","summary":"知恵と商才。流れを読む実務派の太陽。","personality_core":"初秋、金の風が吹き始める頃の太陽。偏財の商才と七殺の緊張感が、丙の明るさに「流れを読む賢さ」を与える。病の繊細さは、市場の空気や人の心の変化を読む感度として働く。内に食神の楽しむ力も持つ。","strengths":["商才と流れを読む力","社交性","繊細な感度"],"weaknesses":["気分の波がある","飽きやすい","神経質な面がある"],"work_style":"営業・流通・金融・発信など、流れと人が動く仕事で強い。","love_tendency":"明るく楽しい関係を作る。知的な刺激も求める。","money_tendency":"偏財らしく機会を掴む力がある。流れを読む感覚が武器になる。","health_tendency":"金と火のバランスが鍵。呼吸器と神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「流れはどちら向きか」で判断するタイプ。","roku_advice":"風を読む太陽は、沈まない。","good_match":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（六合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（沖）"}]}},{"no":34,"kanshi":"丁酉","day_stem":"丁","day_stem_element":"火","day_stem_yinyang":"陰","day_branch":"酉","season":"秋","name":"灯穫","name_reading":"とうかく","epithet":"秋の盛りの灯りの守り手","attribute_color":"茜","setting":{"catchphrase":"秋の実りを照らす、確かな灯り","summary":"堅実で正確。実りを生む職人肌の灯り。","personality_core":"秋の盛り、収穫の蔵を照らす灯り。偏財の確かな経済感覚と、酉の金の正確さが、丁の灯りに「実務の明るさ」を与える。長生の伸びやかさもあり、コツコツ続けるほど実りが増えていくタイプ。","strengths":["正確さと堅実さ","経済感覚","継続力"],"weaknesses":["細部にこだわりすぎる","心配性","表現が控えめ"],"work_style":"経理・品質管理・工芸・編集など、正確さが価値になる仕事で力を出す。","love_tendency":"誠実で安定志向。信頼を積み重ねる関係を好む。","money_tendency":"偏財の確かさがあり、蓄財力が高い。無駄が少ないタイプ。","health_tendency":"金の乾燥に注意。呼吸器・皮膚と、目の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「確実に実るか、数字は合うか」で判断するタイプ。","roku_advice":"灯りは、実りの蔵でこそ光る。","good_match":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（沖）"}]}},{"no":35,"kanshi":"戊戌","day_stem":"戊","day_stem_element":"土","day_stem_yinyang":"陽","day_branch":"戌","season":"秋","name":"岳守","name_reading":"がくしゅ","epithet":"秋の終わりの山の主","attribute_color":"山吹","setting":{"catchphrase":"秋の山に蔵を守る、頑固な番人","summary":"守りの強さと蓄積力。信頼の置ける番人。","personality_core":"秋の終わり、蔵を守る山。比肩の自立心と墓の蓄積力が合わさり、自分の領域をしっかり守る番人タイプ。内に傷官の表現欲と正印の学びもあり、守るだけではなく、伝える力と知恵も持ち合わせる。","strengths":["守る力と蓄積力","自立心","信頼感"],"weaknesses":["頑固で融通が利きにくい","抱え込みやすい","変化への初動が重い"],"work_style":"管理・保守・不動産・教育など、守りと蓄積の仕事で力を出す。","love_tendency":"誠実で安定志向。家族を守る意識が強い。","money_tendency":"蓄える力は屈指。形に残る資産と相性が良い。","health_tendency":"土の滞りと乾燥に注意。胃腸と関節の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「守れるか、長く持つか」で判断するタイプ。","roku_advice":"守る山には、春に芽吹く蔵がある。","good_match":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"}],"clash":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（沖）"}]}},{"no":36,"kanshi":"己亥","day_stem":"己","day_stem_element":"土","day_stem_yinyang":"陰","day_branch":"亥","season":"冬","name":"野種","name_reading":"やしゅ","epithet":"初冬の大地の耕し手","attribute_color":"山吹","setting":{"catchphrase":"初冬の水を含む、静かな畑","summary":"静かな堅実さ。可能性を宿す大地。","personality_core":"初冬、水を含んで種を待つ畑。正財の堅実さと正官の誠実さが、己の大地に「信用される実務力」を与える。胎は可能性の芽で、静かな環境で計画を温めていくタイプ。","strengths":["堅実さと誠実さ","計画性","静かな集中力"],"weaknesses":["慎重すぎることがある","自己主張が弱い","心配性"],"work_style":"事務・財務・農業・公的な仕事など、信頼が要る仕事で力を出す。","love_tendency":"誠実で安定志向。穏やかな関係を時間をかけて築く。","money_tendency":"正財型の堅実な稼ぎと貯蓄が合うタイプ。","health_tendency":"水と土のバランスが鍵。冷えと胃腸の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「信用できるか、確実か」で判断するタイプ。","roku_advice":"種を待つ畑は、焦らない。","good_match":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（六合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（沖）"}]}},{"no":37,"kanshi":"庚子","day_stem":"庚","day_stem_element":"金","day_stem_yinyang":"陽","day_branch":"子","season":"冬","name":"剣始","name_reading":"けんし","epithet":"真冬の夜の剣の鍛冶","attribute_color":"銀白","setting":{"catchphrase":"真冬の水に沈む、静かな剣","summary":"静かな知性と表現力。内に切れ味を秘める人。","personality_core":"真冬の夜の水に沈む剣。傷官の表現力と知性が、庚の硬さに「言葉の切れ味」を与える。十二運「死」の静けさがあり、表は穏やかでも、内側では深く考え抜いているタイプ。","strengths":["知性と表現力","観察力","静かな集中力"],"weaknesses":["言葉が鋭くなりやすい","内にこもりがち","神経質な面がある"],"work_style":"研究・執筆・技術・分析など、深く考える仕事で力を出す。","love_tendency":"知的な会話ができる相手に惹かれる。距離感を大切にする。","money_tendency":"技術と知識で稼ぐタイプ。無駄遣いは少ない。","health_tendency":"水と金のせめぎ合い。冷えと呼吸器、神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「本質は何か」を掘り下げて考えるタイプ。","roku_advice":"静かな水底で、剣は錆びない。","good_match":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（沖）"}]}},{"no":38,"kanshi":"辛丑","day_stem":"辛","day_stem_element":"金","day_stem_yinyang":"陰","day_branch":"丑","season":"冬","name":"珠蓄","name_reading":"しゅちく","epithet":"冬の終わりの宝石の磨き手","attribute_color":"銀白","setting":{"catchphrase":"冬の蔵に眠る、磨かれた宝石","summary":"蓄える力と美意識。静かに価値を高める人。","personality_core":"冬の蔵の中で眠る宝石。偏印の独自の学びと、養の育成力が合わさり、静かに自分の価値を磨き続けるタイプ。内に食神の穏やかさと比肩の芯もあり、穏やかだが譲らない軸を持っている。","strengths":["蓄積力","美意識","独自の学びの深さ"],"weaknesses":["表に出たがらない","頑固な面がある","心配性"],"work_style":"工芸・研究、管理や目利きが活きる仕事で力を出す。","love_tendency":"静かで深い愛情。時間をかけて信頼を築くタイプ。","money_tendency":"蓄える力と目利きがある。質の良いものへの投資が合う。","health_tendency":"土と金のバランスが鍵。胃腸と呼吸器のケアが大切になりやすい傾向（五行の一般的傾向として）。","thinking_habit":"「長く価値が続くか」で判断するタイプ。","roku_advice":"蔵の中でも、宝石は磨かれている。","good_match":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"}],"clash":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（沖）"}]}},{"no":39,"kanshi":"壬寅","day_stem":"壬","day_stem_element":"水","day_stem_yinyang":"陽","day_branch":"寅","season":"春","name":"海萌","name_reading":"かいほう","epithet":"早春の大海の旅人","attribute_color":"紺","setting":{"catchphrase":"早春の芽吹きを運ぶ、大河の流れ","summary":"表現力と成長力。流れを作る人。","personality_core":"早春、芽吹きの岸辺を流れる大河。食神の表現力と楽しむ力が、壬のスケールに「人を楽しませる流れ」を与える。病の繊細さは感性の鋭さになり、内に偏財の商才と七殺の推進力も持ち合わせる。","strengths":["表現力","人を楽しませる力","商才"],"weaknesses":["気分の波がある","飽きやすい","繊細さが疲れに出やすい"],"work_style":"エンタメ・企画・営業・教育など、人を楽しませる仕事で強い。","love_tendency":"明るく楽しい関係を作る。自由さも大切にするタイプ。","money_tendency":"偏財の機会を掴み、表現で稼ぐ力がある。お金の出入りは大きめ。","health_tendency":"木と水のバランスが鍵。神経の疲れと睡眠の質に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「楽しいか、流れができるか」で動くタイプ。","roku_advice":"流れは、芽吹きを運ぶ。","good_match":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（六合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"壬申","name":"海結","relation":"申の住人（沖）"}]}},{"no":40,"kanshi":"癸卯","day_stem":"癸","day_stem_element":"水","day_stem_yinyang":"陰","day_branch":"卯","season":"春","name":"露開","name_reading":"ろかい","epithet":"春の盛りの雨露の届け手","attribute_color":"紺","setting":{"catchphrase":"春の扉を開く、優しい雨","summary":"優しい表現力。人の心を開く雨。","personality_core":"春の盛り、扉を開くように降る雨。食神の穏やかな表現力が、癸の繊細さに「人の心をほぐす力」を与える。長生の伸びやかさがあり、優しい環境でぐんぐん伸びていくタイプ。","strengths":["表現力と優しさ","共感力","成長力"],"weaknesses":["優しさから自分を後回しにしがち","流されやすい","心配性"],"work_style":"教育・接客・カウンセリング・創作など、人の心に触れる仕事で力を出す。","love_tendency":"優しく穏やか。安心できる関係を育てるタイプ。","money_tendency":"表現と人の縁で収入が育つタイプ。堅実さは仕組みで補うと良い。","health_tendency":"木と水のバランスが鍵。神経の疲れと冷えに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「相手がほっとするか」で考えるタイプ。","roku_advice":"優しい雨は、扉をノックしない。","good_match":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（沖）"}]}},{"no":41,"kanshi":"甲辰","day_stem":"甲","day_stem_element":"木","day_stem_yinyang":"陽","day_branch":"辰","season":"春","name":"樹躍","name_reading":"じゅやく","epithet":"春の終わりの大樹の守り手","attribute_color":"若芽の緑","setting":{"catchphrase":"春の湿った土に根を張る、現実派の大樹","summary":"現実感覚と蓄える力。地に足のついた成長者。","personality_core":"春の終わり、水を蓄えた土に根を張る大樹。偏財の現実感覚が、甲の成長欲に「実を結ぶ」という視点を与える。衰の落ち着きがあり、勢いよりも持続力を選ぶタイプ。内に劫財の競争心と正印の学びも持ち合わせる。","strengths":["現実感覚","持続力","学ぶ力"],"weaknesses":["慎重で動きが遅い","競争心を表に出さない","頑固な面がある"],"work_style":"実業・管理・専門職など、地に足のついた仕事で力を出す。","love_tendency":"誠実で安定志向。現実的な将来設計を一緒にできる相手と合う。","money_tendency":"偏財の感覚と蓄える力。堅実な資産形成が得意なタイプ。","health_tendency":"土の湿りに注意。胃腸の疲れとむくみが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「実になるか、続けられるか」で判断するタイプ。","roku_advice":"根を張る深さが、伸びる高さを決める。","good_match":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"}],"clash":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（沖）"}]}},{"no":42,"kanshi":"乙巳","day_stem":"乙","day_stem_element":"木","day_stem_yinyang":"陰","day_branch":"巳","season":"夏","name":"花盛","name_reading":"かせい","epithet":"初夏の草花の織り手","attribute_color":"若芽の緑","setting":{"catchphrase":"初夏の陽に咲く、表現する花","summary":"表現力と華やかさ。人を惹きつける花。","personality_core":"初夏の強い日差しに咲く花。傷官の表現力と美意識が、乙のしなやかさに華やかな発信力を与える。沐浴の不安定さは、気分や環境で表情が変わる繊細さとして表れる。正財の現実感覚と正官の節度が、華やかさを「仕事になる形」に整える。","strengths":["表現力と美意識","発信力","現実感覚"],"weaknesses":["気分の波がある","言葉が強くなることがある","飽きやすい"],"work_style":"美容・ファッション・発信・接客など、センスが活きる仕事で強い。","love_tendency":"華やかで情熱的。注目し合える関係に喜びを感じる。","money_tendency":"正財の堅実さと、表現で稼ぐ力。センスが収入になるタイプ。","health_tendency":"火の熱に注意。目の疲れと熱のこもりが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「美しいか、人の心が動くか」で判断するタイプ。","roku_advice":"咲く花は、水やりも忘れずに。","good_match":[{"kanshi":"壬申","name":"海結","relation":"申の住人（六合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（沖）"}]}},{"no":43,"kanshi":"丙午","day_stem":"丙","day_stem_element":"火","day_stem_yinyang":"陽","day_branch":"午","season":"夏","name":"陽昼","name_reading":"ようちゅう","epithet":"真夏の昼の太陽の番人","attribute_color":"茜","setting":{"catchphrase":"真夏の頂点に立つ、燃える太陽","summary":"エネルギーの頂点。情熱と存在感の人。","personality_core":"真夏の昼、頂点に立つ太陽。帝旺の絶頂のエネルギーと、劫財の競争心・独立心が合わさり、存在感と推進力は60タイプの中でも随一。傷官の表現力もあり、自分の言葉で場を動かす。燃えすぎて周りを照らし疲れさせないよう、休む陰も大切になる。","strengths":["推進力と存在感","独立心","表現力"],"weaknesses":["燃え尽きやすい","人の話を聞くのが苦手な面がある","衝突しやすい"],"work_style":"リーダー・起業・営業、表舞台の仕事で力を出す。","love_tendency":"情熱的で直球。対等で強い相手と、好勝負のような関係になる。","money_tendency":"稼ぐ力は強いが、出ていくのも大きい。仕組み化が鍵になる。","health_tendency":"火の過熱に注意。循環の負担と睡眠不足が出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「勝てるか、一番になれるか」で動くタイプ。","roku_advice":"頂点の太陽こそ、陰の休みを。","good_match":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（沖）"}]}},{"no":44,"kanshi":"丁未","day_stem":"丁","day_stem_element":"火","day_stem_yinyang":"陰","day_branch":"未","season":"夏","name":"灯実","name_reading":"とうじつ","epithet":"夏の終わりの灯りの守り手","attribute_color":"茜","setting":{"catchphrase":"夏の終わりに実る、温かい灯り","summary":"温かい表現力と実務力。暮らしを実らせる人。","personality_core":"夏の終わり、実りの土に灯る灯り。食神の穏やかな表現力と、冠帯の「社会に出ていく意欲」が合わさり、楽しみを形にして人に届けるタイプ。内に比肩の芯と偏印の学びもあり、温かさの中に自分の軸を持っている。","strengths":["表現力と温かさ","実務力","前向きな意欲"],"weaknesses":["楽しさ優先になりがち","抱え込みやすい","心配性な面がある"],"work_style":"食・教育・エンタメ・販売など、人を楽しませる仕事で力を出す。","love_tendency":"温かく楽しい関係を作る。家庭的で安定志向。","money_tendency":"食神の穏やかな稼ぎと実務感覚。生活密着型の収入が安定する。","health_tendency":"土の滞りに注意。胃腸の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「楽しいか、実りになるか」で考えるタイプ。","roku_advice":"灯りの実りは、分けると増える。","good_match":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"}],"clash":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（沖）"}]}},{"no":45,"kanshi":"戊申","day_stem":"戊","day_stem_element":"土","day_stem_yinyang":"陽","day_branch":"申","season":"秋","name":"岳結","name_reading":"がくけつ","epithet":"初秋の山の主","attribute_color":"山吹","setting":{"catchphrase":"初秋に実を結ぶ、賢い山","summary":"表現力と商才。安定感のある実務家。","personality_core":"初秋、実を結ぶ山。食神の表現力と偏財の商才が、戊の安定感に「動かす力」を与える。病の繊細さは、流れや人の心を読む感度として働く。内に比肩の自立心も強く、自分の山は自分で治めるタイプ。","strengths":["表現力と商才","安定感","流れを読む感度"],"weaknesses":["頑固な面がある","繊細さが疲れに出やすい","抱え込みやすい"],"work_style":"企画・営業・不動産・発信など、安定感と動きの両方が要る仕事で強い。","love_tendency":"頼りがいがあり、楽しい関係を作る。自由さも大切にする。","money_tendency":"偏財の機会を掴み、食神の表現でも稼ぐ。動くほど収入が育つタイプ。","health_tendency":"金と土のバランスが鍵。呼吸器と胃腸に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「実りがあるか、流れは良いか」で判断するタイプ。","roku_advice":"山も、実りの季節は動く。","good_match":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（六合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（沖）"}]}},{"no":46,"kanshi":"己酉","day_stem":"己","day_stem_element":"土","day_stem_yinyang":"陰","day_branch":"酉","season":"秋","name":"野穫","name_reading":"やかく","epithet":"秋の盛りの大地の耕し手","attribute_color":"山吹","setting":{"catchphrase":"秋の実りを運ぶ、確かな大地","summary":"正確さと表現力。実りを生む実務家。","personality_core":"秋の盛り、収穫を支える大地。食神の穏やかな表現力と、酉の金の正確さが合わさり、「確かな実り」を生む実務家。長生の伸びやかさがあり、続けるほど評価が積み上がっていくタイプ。","strengths":["正確さ","表現力","継続力"],"weaknesses":["細部へのこだわりが強い","心配性","自分のことは後回しになりがち"],"work_style":"製造・品質管理・食・編集など、正確さと表現が活きる仕事で力を出す。","love_tendency":"誠実で穏やか。日常の実りを一緒に喜べる相手と合う。","money_tendency":"食神の穏やかな稼ぎと堅実さ。コツコツ型の蓄財が合う。","health_tendency":"金の乾燥に注意。呼吸器・皮膚の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「確実に実るか、正確か」で判断するタイプ。","roku_advice":"大地の実りは、正直に育つ。","good_match":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（沖）"}]}},{"no":47,"kanshi":"庚戌","day_stem":"庚","day_stem_element":"金","day_stem_yinyang":"陽","day_branch":"戌","season":"秋","name":"剣守","name_reading":"けんしゅ","epithet":"秋の終わりの剣の鍛冶","attribute_color":"銀白","setting":{"catchphrase":"秋の蔵を守る、頑固な剣","summary":"守りの強さと独自の技術。信頼の番人。","personality_core":"秋の終わり、蔵を守る剣。偏印の独自の技術と学びが、庚の硬さに「一家言ある専門性」を与える。衰の落ち着きがあり、表立たず静かに守るタイプ。内に劫財の独立心と正官の規律も持ち合わせる。","strengths":["専門性と技術","守る力","規律と独立心"],"weaknesses":["頑固で人と距離を置きがち","口が重い","変化が苦手"],"work_style":"技術職・保守・研究など、専門性と信頼が要る仕事で力を出す。","love_tendency":"不器用だが誠実。時間をかけて少しずつ心を開く。","money_tendency":"技術で稼ぐタイプ。蓄える力もある。","health_tendency":"土と金のバランスが鍵。胃腸と呼吸器に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「本物か、守る価値があるか」で判断するタイプ。","roku_advice":"守る剣は、鞘の中で研がれる。","good_match":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"}],"clash":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（沖）"}]}},{"no":48,"kanshi":"辛亥","day_stem":"辛","day_stem_element":"金","day_stem_yinyang":"陰","day_branch":"亥","season":"冬","name":"珠種","name_reading":"しゅしゅ","epithet":"初冬の宝石の磨き手","attribute_color":"銀白","setting":{"catchphrase":"初冬の水に映る、揺れる宝石","summary":"繊細な表現力。可能性を宿す宝石。","personality_core":"初冬の水面に映る宝石。傷官の表現力と美意識が、辛の繊細さに「言葉とセンスの切れ味」を与える。沐浴の不安定さは、環境や出会いで表情が変わる柔らかさとして表れる。正財の現実感覚が、表現を収入に変える支えになる。","strengths":["表現力と美意識","繊細な感性","現実感覚"],"weaknesses":["気分の波がある","言葉が鋭くなることがある","環境に左右されやすい"],"work_style":"創作・美容・発信・接客など、センスが活きる仕事で強い。","love_tendency":"ロマンチックで繊細。心の通う関係を求める。","money_tendency":"正財の堅実さと、表現で稼ぐ力があるタイプ。","health_tendency":"水と金のせめぎ合い。冷えと神経の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「美しいか、心が動くか」で判断するタイプ。","roku_advice":"水に映る光も、宝石のうち。","good_match":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（六合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（沖）"}]}},{"no":49,"kanshi":"壬子","day_stem":"壬","day_stem_element":"水","day_stem_yinyang":"陽","day_branch":"子","season":"冬","name":"海始","name_reading":"かいし","epithet":"真冬の夜の大海の旅人","attribute_color":"紺","setting":{"catchphrase":"真冬の夜に満ちる、大海の頂点","summary":"スケールの頂点。自由で大きな流れの人。","personality_core":"真冬の夜に満ちる大海。帝旺の絶頂のエネルギーと劫財の独立心が合わさり、スケールと存在感は60タイプの中でも随一。深く静かな水のように、表は穏やかでも内側の力は大きい。自分の流れは自分で決めるタイプ。","strengths":["スケール感と存在感","独立心","流れを読む力"],"weaknesses":["人の干渉を嫌う","気分の波が大きい","約束にルーズな面がある"],"work_style":"起業・経営・流通、旅や海に関わる仕事など、スケールの大きな場で強い。","love_tendency":"自由を大切にする。対等で自立した相手と長く続く関係を築く。","money_tendency":"お金の出入りが大きい。大きな仕組みを作ると安定するタイプ。","health_tendency":"水の巡りが鍵。冷えと生活リズムの乱れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「大きな流れはどちらか」で動くタイプ。","roku_advice":"満ちた海は、静かに強い。","good_match":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（沖）"}]}},{"no":50,"kanshi":"癸丑","day_stem":"癸","day_stem_element":"水","day_stem_yinyang":"陰","day_branch":"丑","season":"冬","name":"露蓄","name_reading":"ろちく","epithet":"冬の終わりの雨露の届け手","attribute_color":"紺","setting":{"catchphrase":"冬の蔵に蓄える、賢い雨","summary":"蓄える力と堅実さ。静かな実務家。","personality_core":"冬の蔵に静かに蓄えられる雨。七殺の圧が癸に緊張感と真面目さを与え、冠帯の意欲と合わさって「社会で認められたい」という静かな向上心になる。内に比肩の芯と偏印の学びもあり、静かだが内側は活動的。","strengths":["蓄える力","向上心","学ぶ力"],"weaknesses":["プレッシャーを溜め込みやすい","自己主張が控えめ","心配性"],"work_style":"専門職・事務・研究など、蓄積と正確さが評価される仕事で力を出す。","love_tendency":"誠実で安定志向。信頼を時間をかけて築くタイプ。","money_tendency":"蓄財力が高い。堅実な運用が合う。","health_tendency":"土と水の滞りに注意。むくみと冷えが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「認められるか、確実に蓄えられるか」で考えるタイプ。","roku_advice":"蓄えた雨は、春の川になる。","good_match":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"}],"clash":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（沖）"}]}},{"no":51,"kanshi":"甲寅","day_stem":"甲","day_stem_element":"木","day_stem_yinyang":"陽","day_branch":"寅","season":"春","name":"樹萌","name_reading":"じゅほう","epithet":"早春の大樹の守り手","attribute_color":"若芽の緑","setting":{"catchphrase":"早春に根を張る、若き大樹の王","summary":"自立と成長の頂点。若く強いリーダー気質。","personality_core":"早春、自分の根で立つ若い大樹。比肩の自立心と建禄の充実したエネルギーが合わさり、「自分の力で伸びる」ことに迷いがない。内に食神の楽しむ力と偏財の現実感覚もあり、強さの中に余裕と実利感覚を持ち合わせる。","strengths":["自立心と成長力","余裕のある態度","現実感覚"],"weaknesses":["人の助けを借りたがらない","頑固な面がある","競争心が強い"],"work_style":"リーダー・専門職・独立した働き方で力を出す。立ち上げ役も合う。","love_tendency":"対等な関係を好む。自立した相手に惹かれる。","money_tendency":"偏財の感覚があり、実力で稼ぐタイプ。蓄える力も育つ。","health_tendency":"木の伸びすぎに注意。関節・筋肉の張りと、目の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「自分の力でできるか」で判断するタイプ。","roku_advice":"根で立つ木は、風を恐れない。","good_match":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（六合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"壬申","name":"海結","relation":"申の住人（沖）"}]}},{"no":52,"kanshi":"乙卯","day_stem":"乙","day_stem_element":"木","day_stem_yinyang":"陰","day_branch":"卯","season":"春","name":"花開","name_reading":"かかい","epithet":"春の盛りの草花の織り手","attribute_color":"若芽の緑","setting":{"catchphrase":"春の盛りに開く、自立した花","summary":"しなやかな自立心。自分の花を咲かせる人。","personality_core":"春の盛り、自分の力で開く花。比肩の自立心と建禄の充実が、乙のしなやかさに「人に頼らず咲く」強さを与える。繊細さと芯の強さが同居し、自分の世界を大切にするタイプ。","strengths":["自立心","しなやかな強さ","自分の世界を持つ力"],"weaknesses":["人に頼るのが苦手","頑固な面がある","距離を取りすぎることがある"],"work_style":"独立した働き方・専門職・創作など、自分の世界が活きる仕事で力を出す。","love_tendency":"対等で自立した関係を好む。干渉されると気持ちが冷めやすい。","money_tendency":"自分の力で稼ぐタイプ。コツコツ蓄える力も育つ。","health_tendency":"木のバランスが鍵。神経の疲れと目の疲れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「自分らしくいられるか」で判断するタイプ。","roku_advice":"開く花は、自分の季節を知っている。","good_match":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（沖）"}]}},{"no":53,"kanshi":"丙辰","day_stem":"丙","day_stem_element":"火","day_stem_yinyang":"陽","day_branch":"辰","season":"春","name":"陽躍","name_reading":"ようやく","epithet":"春の終わりの太陽の番人","attribute_color":"茜","setting":{"catchphrase":"春の土を照らす、実りの太陽","summary":"表現力と実務力。実らせる太陽。","personality_core":"春の終わり、水を蓄えた土を照らす太陽。食神の表現力と、冠帯の「社会に出ていく意欲」が合わさり、楽しみを実らせる力になる。内に正印の学びと正官の節度もあり、明るさの中に知性と品格を持ち合わせる。","strengths":["表現力と実務力","知性","前向きな意欲"],"weaknesses":["抱え込みやすい","楽しさ優先になる面がある","頑固な面がある"],"work_style":"教育・食・企画・発信など、人を楽しませ実らせる仕事で強い。","love_tendency":"明るく温かい関係を作る。知的な相手に惹かれる。","money_tendency":"食神の穏やかな稼ぎと堅実さ。楽しみを仕事に変えられるタイプ。","health_tendency":"土の滞りに注意。胃腸の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「楽しく、実りがあるか」で考えるタイプ。","roku_advice":"照らす土には、実りが約束される。","good_match":[{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（六合）"},{"kanshi":"壬申","name":"海結","relation":"申の住人（三合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"}],"clash":[{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（沖）"}]}},{"no":54,"kanshi":"丁巳","day_stem":"丁","day_stem_element":"火","day_stem_yinyang":"陰","day_branch":"巳","season":"夏","name":"灯盛","name_reading":"とうせい","epithet":"初夏の灯りの守り手","attribute_color":"茜","setting":{"catchphrase":"初夏に燃える、情熱の灯り","summary":"情熱と表現力。燃えるような存在感。","personality_core":"初夏、最も強く燃える灯り。劫財の競争心と帝旺の絶頂のエネルギーが、丁の繊細な灯りに「負けたくない情熱」を与える。傷官の表現力も鋭く、正財の現実感覚が情熱を結果に変える支えになる。","strengths":["情熱と推進力","表現力","現実感覚"],"weaknesses":["燃え尽きやすい","衝突しやすい","言葉が強くなることがある"],"work_style":"表舞台・営業・クリエイティブなど、情熱が力になる仕事で強い。","love_tendency":"情熱的で直球。対等で強い相手と燃えるような関係になる。","money_tendency":"正財の堅実さと、情熱で稼ぐ力。お金の出入りは激しめ。","health_tendency":"火の過熱に注意。熱のこもりと睡眠不足が出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「勝てるか、心が燃えるか」で動くタイプ。","roku_advice":"燃える灯りこそ、油を絶やすな。","good_match":[{"kanshi":"壬申","name":"海結","relation":"申の住人（六合）"},{"kanshi":"癸酉","name":"露穫","relation":"酉の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"乙亥","name":"花種","relation":"亥の住人（沖）"}]}},{"no":55,"kanshi":"戊午","day_stem":"戊","day_stem_element":"土","day_stem_yinyang":"陽","day_branch":"午","season":"夏","name":"岳昼","name_reading":"がくちゅう","epithet":"真夏の昼の山の主","attribute_color":"山吹","setting":{"catchphrase":"真夏の陽を頂く、山の頂点","summary":"存在感と安定感の頂点。頼れる主。","personality_core":"真夏の太陽を頂く山。正印の学びと知恵が山の安定感に深みを与え、帝旺の絶頂のエネルギーが存在感を最大にする。内に劫財の独立心もあり、「主」としての風格を持つタイプ。","strengths":["存在感と安定感","知恵と学び","独立心"],"weaknesses":["頑固で動かない","人の意見を聞きにくい","抱え込みやすい"],"work_style":"経営・管理・教育など、中心に立つ役割で力を出す。","love_tendency":"頼りがいがあり誠実。相手を守る意識が強い。","money_tendency":"学びと信用で稼ぐタイプ。蓄える力も強い。","health_tendency":"火と土のバランスが鍵。胃腸と循環の負担に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「全体の安定と、正しさ」で判断するタイプ。","roku_advice":"頂きの山は、静かに皆を見ている。","good_match":[{"kanshi":"辛未","name":"珠実","relation":"未の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"甲戌","name":"樹守","relation":"戌の住人（三合）"}],"clash":[{"kanshi":"甲子","name":"樹始","relation":"子の住人（沖）"}]}},{"no":56,"kanshi":"己未","day_stem":"己","day_stem_element":"土","day_stem_yinyang":"陰","day_branch":"未","season":"夏","name":"野実","name_reading":"やじつ","epithet":"夏の終わりの大地の耕し手","attribute_color":"山吹","setting":{"catchphrase":"夏の終わりに実る、豊かな大地","summary":"実務力と蓄積力。実らせる大地。","personality_core":"夏の終わり、実りを宿す大地。比肩の自立心と冠帯の意欲が合わさり、自分の畑を自分の手で実らせるタイプ。内に偏印の学びと七殺の緊張感もあり、穏やかさの裏に向上心と真面目さを持ち合わせる。","strengths":["実務力と蓄積力","自立心","向上心"],"weaknesses":["頑固な面がある","抱え込みやすい","心配性"],"work_style":"農業・製造・管理・教育など、蓄積と実務の仕事で力を出す。","love_tendency":"誠実で家庭的。日常を一緒に実らせる関係を好む。","money_tendency":"蓄える力が高い。コツコツ型の資産形成が合う。","health_tendency":"土の滞りに注意。胃腸の疲れとむくみが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「実りがあるか、続けられるか」で考えるタイプ。","roku_advice":"大地の実りは、焦らず育つ。","good_match":[{"kanshi":"庚午","name":"剣昼","relation":"午の住人（六合）"},{"kanshi":"乙亥","name":"花種","relation":"亥の住人（三合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"}],"clash":[{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（沖）"}]}},{"no":57,"kanshi":"庚申","day_stem":"庚","day_stem_element":"金","day_stem_yinyang":"陽","day_branch":"申","season":"秋","name":"剣結","name_reading":"けんけつ","epithet":"初秋の剣の鍛冶","attribute_color":"銀白","setting":{"catchphrase":"初秋に実を結ぶ、職人の剣","summary":"技術と自立心。実を結ぶ職人。","personality_core":"初秋、実を結ぶ季節の剣。比肩の自立心と建禄の充実したエネルギーが、庚に「自分の腕で立つ」職人の強さを与える。内に食神の表現力と偏印の独自の学びもあり、技術を楽しみながら磨いていくタイプ。","strengths":["技術力と自立心","表現力","独自の工夫力"],"weaknesses":["頑固で人の助けを借りない","衝突しやすい面がある","融通が利きにくい"],"work_style":"技術職・職人・独立した働き方で力を出す。","love_tendency":"不器用だが誠実。対等な関係を好む。","money_tendency":"技術で稼ぐタイプ。蓄える力も育つ。","health_tendency":"金のバランスが鍵。呼吸器と関節に注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「自分の腕でできるか」で判断するタイプ。","roku_advice":"腕で立つ剣は、錆びを知らない。","good_match":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（六合）"},{"kanshi":"甲子","name":"樹始","relation":"子の住人（三合）"},{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（三合）"}],"clash":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（沖）"}]}},{"no":58,"kanshi":"辛酉","day_stem":"辛","day_stem_element":"金","day_stem_yinyang":"陰","day_branch":"酉","season":"秋","name":"珠穫","name_reading":"しゅかく","epithet":"秋の盛りの宝石の磨き手","attribute_color":"銀白","setting":{"catchphrase":"秋に収穫される、完成した宝石","summary":"完成度と美意識の頂点。磨き上げられた人。","personality_core":"秋の盛り、収穫の季節に完成する宝石。比肩の自立心と建禄の充実が、辛の美意識に「自分の価値は自分で決める」強さを与える。細部まで磨き上げる、完成度へのこだわりが核にある。","strengths":["完成度へのこだわり","美意識","自立心"],"weaknesses":["完璧主義になりやすい","人に頼らない","神経質な面がある"],"work_style":"工芸・美容・品質管理・専門職など、完成度が問われる仕事で力を出す。","love_tendency":"理想が高く、品のある相手に惹かれる。対等な関係を好む。","money_tendency":"技術とセンスで稼ぐタイプ。質への投資を惜しまない。","health_tendency":"金の乾燥に注意。呼吸器・皮膚の疲れが出やすい傾向（五行の一般的傾向として）。","thinking_habit":"「完成度は十分か」で判断するタイプ。","roku_advice":"完成した輝きは、誰にも曇らせない。","good_match":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（六合）"},{"kanshi":"己巳","name":"野盛","relation":"巳の住人（三合）"},{"kanshi":"乙丑","name":"花蓄","relation":"丑の住人（三合）"}],"clash":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（沖）"}]}},{"no":59,"kanshi":"壬戌","day_stem":"壬","day_stem_element":"水","day_stem_yinyang":"陽","day_branch":"戌","season":"秋","name":"海守","name_reading":"かいしゅ","epithet":"秋の終わりの大海の旅人","attribute_color":"紺","setting":{"catchphrase":"秋の蔵を潤す、守る大海","summary":"守る力と知恵。大きな器の人。","personality_core":"秋の終わり、蔵を潤す大海。七殺の厳しさが壬に「守るべきものへの責任感」を与え、冠帯の意欲と合わさって、大きな器で人や財産を守るタイプ。内に正印の学びと正財の堅実さもあり、スケールの大きさと実務感覚を両立する。","strengths":["守る力と器の大きさ","学ぶ力","堅実さ"],"weaknesses":["責任を抱え込みすぎる","頑固な面がある","プレッシャーに弱い一面がある"],"work_style":"経営・管理・教育・インフラなど、大きな枠組みを守る仕事で強い。","love_tendency":"包容力があり誠実。相手を守り育てる関係を築く。","money_tendency":"正財の堅実さと大きな流れ。蓄える力も育つタイプ。","health_tendency":"土と水のバランスが鍵。胃腸の疲れと冷えに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「守れるか、長く続くか」で判断するタイプ。","roku_advice":"大きな器は、守るためにある。","good_match":[{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（六合）"},{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（三合）"},{"kanshi":"庚午","name":"剣昼","relation":"午の住人（三合）"}],"clash":[{"kanshi":"戊辰","name":"岳躍","relation":"辰の住人（沖）"}]}},{"no":60,"kanshi":"癸亥","day_stem":"癸","day_stem_element":"水","day_stem_yinyang":"陰","day_branch":"亥","season":"冬","name":"露種","name_reading":"ろしゅ","epithet":"初冬の雨露の届け手","attribute_color":"紺","setting":{"catchphrase":"初冬に種を宿す、満ちる雨","summary":"エネルギーと可能性。静かに満ちる人。","personality_core":"初冬、種を宿す水辺に満ちる雨。劫財の独立心と帝旺の絶頂のエネルギーが、癸の繊細さに「静かだが強い」存在感を与える。傷官の表現力も鋭く、内に秘めた言葉とセンスが光る。可能性を宿し、次の季節を開くタイプ。","strengths":["独立心と存在感","表現力","可能性の大きさ"],"weaknesses":["人の干渉を嫌う","気分の波がある","言葉が鋭くなることがある"],"work_style":"独立した働き方・創作・専門職など、自分の流れを作る仕事で力を出す。","love_tendency":"自由と対等さを求める。心が通う相手と深く結ばれる。","money_tendency":"表現と独立で稼ぐタイプ。お金の出入りは大きめ。","health_tendency":"水の巡りが鍵。冷えと生活リズムの乱れに注意しやすい傾向（五行の一般的傾向として）。","thinking_habit":"「自分の流れはどちらか」で動くタイプ。","roku_advice":"種を宿す雨は、次の季節の始まり。","good_match":[{"kanshi":"丙寅","name":"陽萌","relation":"寅の住人（六合）"},{"kanshi":"丁卯","name":"灯開","relation":"卯の住人（三合）"},{"kanshi":"辛未","name":"珠実","relation":"未の住人（三合）"}],"clash":[{"kanshi":"己巳","name":"野盛","relation":"巳の住人（沖）"}]}}];
+      var RES_BY_KANSHI = {};
+      RESIDENTS.forEach(function (r) { RES_BY_KANSHI[r.kanshi] = r; });
+      function resImgSrc(no) { return "assets/residents/res-" + (no < 10 ? "0" : "") + no + ".webp"; }
+      function matchItemHTML(g) {
+        var m = RES_BY_KANSHI[g.kanshi];
+        var img = m ? "<img src='" + resImgSrc(m.no) + "' alt='" + g.name + "のイラスト' loading='lazy' />" : "";
+        return "<div class='match-item'>" + img + "<span><span class='m-name'>" + g.name + "</span><span class='m-rel'>" + g.kanshi + " ・ " + g.relation + "</span></span></div>";
+      }
+      function renderResident(r) {
+        var res = RES_BY_KANSHI[r.dayKanshi];
+        if (!res) return;
+        var s = res.setting;
+        var img = el("res-img");
+        img.src = resImgSrc(res.no);
+        img.alt = "住人「" + res.name + "」のイラスト";
+        el("res-epithet").textContent = res.epithet;
+        el("res-name").textContent = res.name;
+        el("res-reading").textContent = res.name_reading;
+        el("res-chips").innerHTML =
+          "<span class='res-chip'>日柱 " + res.kanshi + "</span>" +
+          "<span class='res-chip'>日干 " + res.day_stem + "（" + res.day_stem_element + "・" + res.day_stem_yinyang + "）</span>" +
+          "<span class='res-chip'>" + res.season + "の住人</span>" +
+          "<span class='res-chip'>色：" + res.attribute_color + "</span>";
+        el("res-catch").textContent = s.catchphrase;
+        el("res-summary").textContent = s.summary;
+        el("res-core").textContent = s.personality_core;
+        el("res-strengths").innerHTML = s.strengths.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+        el("res-match").innerHTML = s.good_match.map(matchItemHTML).join("");
+        el("res-weak").innerHTML = s.weaknesses.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+        el("res-work").textContent = s.work_style;
+        el("res-love").textContent = s.love_tendency;
+        el("res-money").textContent = s.money_tendency;
+        el("res-health").textContent = s.health_tendency;
+        el("res-think").textContent = s.thinking_habit;
+        el("res-clash").innerHTML = s.clash.map(matchItemHTML).join("");
+        el("res-roku").textContent = s.roku_advice;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".sys-name"), function (n) { n.textContent = SYSTEM_NAME; });
+
+      /* ===== 表示 ===== */
+      function el(id) { return document.getElementById(id); }
+      function ageNow(birthStr) {
+        var p = birthStr.split("-"), by = +p[0], bm = +p[1], bd = +p[2];
+        var now = new Date();
+        var age = now.getFullYear() - by;
+        if (now.getMonth() + 1 < bm || (now.getMonth() + 1 === bm && now.getDate() < bd)) age--;
+        return age;
+      }
+      function render(r, birthStr) {
+        renderResident(r);
+        el("jie-warn").style.display = (r.isJieDay && !r.hasHour) ? "block" : "none";
+        el("r-nichikan").textContent = r.dayGan;
+        el("r-nichikan-meta").textContent = "（" + r.dayGogyo + "・" + r.dayYinyang + "）";
+        el("r-center-star").textContent = r.sanmei.center;
+        el("r-center-one").textContent = STAR_ONE[r.sanmei.center];
+        el("r-center-read").textContent =
+          "中心星は、あなたの核になる星です。" + r.sanmei.center + "を持つ人は「" + STAR_ONE[r.sanmei.center] +
+          "」が考え方や行動の中心に出やすい傾向があると読みます。日干 " + r.dayGan + "（" + r.dayGogyo + "・" + r.dayYinyang +
+          "）との組み合わせで、その出方にあなたらしさが加わります。";
+
+        var head = el("r-pillar-head");
+        head.innerHTML = "<th style='width:19%'></th>" + r.pillars.map(function (p) { return "<th scope='col'>" + p.name + "</th>"; }).join("");
+        var tbody = head.closest("table").querySelector("tbody");
+        var rows = [
+          r.pillars.map(function (p, i) { return "<td class='gz" + (p.name === "日柱" ? " day" : "") + "'>" + p.gz + "</td>"; }).join(""),
+          r.pillars.map(function (p) { return "<td>" + p.tsuhen + "</td>"; }).join(""),
+          r.pillars.map(function (p) { return "<td>" + p.unsei + "</td>"; }).join(""),
+          r.pillars.map(function (p) { return "<td class='zoukan'>" + p.zoukan.join(" ") + "</td>"; }).join("")
+        ];
+        var trs = tbody.querySelectorAll("tr");
+        rows.forEach(function (cells, i) { trs[i].innerHTML = trs[i].querySelector("th").outerHTML + cells; });
+        el("r-hour-note").textContent = r.hasHour ? "" : "※ 時柱は出生時刻を入力すると表示されます（算命学の命式と四柱の三柱は時刻なしでも出ます）。";
+
+        var pos = [["north","北は目上・親との関わり"], ["east","東は友人・兄弟との関わり"], ["center","あなたの核"], ["west","西は配偶者との関わり"], ["south","南は目下・子どもとの関わり"]];
+        pos.forEach(function (pr) {
+          el("r-j-" + pr[0]).textContent = r.sanmei[pr[0]];
+          el("r-j-" + pr[0] + "-sub").textContent = pr[0] === "center" ? "中心星" : STAR_ONE[r.sanmei[pr[0]]];
+        });
+
+        var terms = [["初年期", r.pillarsZhi.year + "（年支）", r.judai.early], ["中年期", r.pillarsZhi.month + "（月支）", r.judai.mid], ["晩年期", r.pillarsZhi.day + "（日支）", r.judai.late]];
+        el("r-judai").innerHTML = terms.map(function (t) {
+          return "<div class='judai-row'><span class='term'><span class='t1'>" + t[0] + "</span><span class='t2'>" + t[1] + "</span></span>" +
+            "<span class='star'>" + t[2].star + "</span><span class='un'>十二運：" + t[2].unsei + "</span>" +
+            "<span class='energy'><span class='bar'><i style='width:" + (t[2].energy / 12 * 100) + "%'></i></span><span class='num'>" + t[2].energy + "</span></span></div>";
+        }).join("");
+        el("r-judai-total").textContent = r.judai.total;
+
+        var gcls = {"木":"g-wood","火":"g-fire","土":"g-earth","金":"g-metal","水":"g-water"};
+        var maxG = Math.max.apply(null, Object.keys(r.gogyoCount).map(function (k) { return r.gogyoCount[k]; }));
+        el("r-gogyo").innerHTML = ["木","火","土","金","水"].map(function (g) {
+          var n = r.gogyoCount[g];
+          return "<div class='gogyo-row'><span class='g-name'>" + g + "</span><span class='g-bar'><i class='" + gcls[g] + "' style='width:" + (maxG ? n / maxG * 100 : 0) + "%'></i></span><span class='g-num'>" + n + "</span></div>";
+        }).join("");
+
+        el("r-tenchu").textContent = r.tenchusatsu;
+
+        var dBlock = el("daiun-block");
+        if (r.daiun) {
+          dBlock.style.display = "";
+          el("r-daiun-note").textContent = "10年ごとの運気の流れです。" + (r.daiun.forward ? "順行" : "逆行") + "・起運" + r.daiun.startAge + "歳から始まります。";
+          var age = ageNow(birthStr);
+          el("r-daiun").innerHTML = r.daiun.steps.map(function (s) {
+            var now = age >= s.startAge && age < s.startAge + 10;
+            return "<div class='daiun-row" + (now ? " now" : "") + "'><span class='age'><b>" + s.startAge + "歳</b> 〜 " + (s.startAge + 9) + "歳</span>" +
+              "<span class='gz'>" + s.gz + "</span><span class='meta'>" + s.tsuhen + "・" + s.unsei + "</span>" +
+              (now ? "<span class='now-badge'>現在の大運</span>" : "") + "</div>";
+          }).join("");
+        } else {
+          dBlock.style.display = "";
+          el("r-daiun-note").textContent = "性別を選ぶと、10年ごとの運気の流れ「大運」も表示されます。";
+          el("r-daiun").innerHTML = "";
+        }
+
+        var res = el("result");
+        res.classList.add("show");
+        res.scrollIntoView({behavior: "smooth", block: "start"});
+      }
+
+      el("form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var dateStr = el("birthdate").value;
+        var err = el("form-error");
+        if (!dateStr) {
+          err.textContent = "生年月日を入力してください。";
+          err.classList.add("show");
+          return;
+        }
+        var yr = +dateStr.split("-")[0];
+        if (yr < 1920 || yr > 2100) {
+          err.textContent = "1920年〜2100年の日付で計算できます。";
+          err.classList.add("show");
+          return;
+        }
+        err.classList.remove("show");
+        var timeStr = el("birthtime").value || null;
+        var sexEl = document.querySelector("input[name='sex']:checked");
+        var sex = sexEl && sexEl.value ? sexEl.value : null;
+        var r = compute(dateStr, timeStr, sex);
+        if (!r) {
+          err.textContent = "計算できる範囲外の日付でした。";
+          err.classList.add("show");
+          return;
+        }
+        render(r, dateStr);
+      });
+      el("sample-btn").addEventListener("click", function () {
+        el("birthdate").value = "1988-04-12";
+        el("birthtime").value = "10:00";
+        document.querySelector("input[name='sex'][value='male']").checked = true;
+        el("form").dispatchEvent(new Event("submit", {cancelable: true}));
+      });
+    </script>
+  </body>
+</html>
